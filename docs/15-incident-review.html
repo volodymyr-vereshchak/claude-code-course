@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15. Разбор инцидента и «зелёный CI ≠ работает»: проверка утверждений агента в проде — Claude Code для разработчиков</title>
+<link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem("ccc:sidebar")==="hidden")document.documentElement.classList.add("sb-hidden")}catch(e){}</script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<input type="checkbox" id="menu-toggle">
+<label for="menu-toggle" class="menu-btn" title="Оглавление">☰</label>
+<button class="sb-toggle" type="button" title="Скрыть / показать панель"></button>
+<aside class="sidebar">
+  <a class="book-title" href="index.html">Claude Code для разработчиков</a>
+  <div class="book-sub">Делегируй код агенту — отвечай за прод</div>
+  <div class="progress"><div class="bar"><span></span></div><small></small></div>
+  <nav class="toc"><ul>
+<li><a href="index.html">О курсе<span class="done" data-page="index.html"></span></a></li>
+<li><a href="practice.html">Учебный проект<span class="done" data-page="practice.html"></span></a></li>
+<li><a href="reference.html">Эталонные решения<span class="done" data-page="reference.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 1. Базовый workflow</div><ul>
+<li><a href="01-agent-loop-and-install.html"><span class="num">01</span>Агентный цикл и установка<span class="done" data-page="01-agent-loop-and-install.html"></span></a></li>
+<li><a href="02-daily-workflow.html"><span class="num">02</span>Ежедневный workflow: от исследования задачи до коммита<span class="done" data-page="02-daily-workflow.html"></span></a></li>
+<li><a href="03-claude-md-and-agents-md.html"><span class="num">03</span>CLAUDE.md и AGENTS.md: иерархия инструкций и правила для частей проекта<span class="done" data-page="03-claude-md-and-agents-md.html"></span></a></li>
+<li><a href="04-memory-between-sessions.html"><span class="num">04</span>Память между сессиями<span class="done" data-page="04-memory-between-sessions.html"></span></a></li>
+<li><a href="05-context-engineering.html"><span class="num">05</span>Context engineering: что попадает в сессию, сжатие, субагенты<span class="done" data-page="05-context-engineering.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 2. Контур самопроверки</div><ul>
+<li><a href="06-verification-loop.html"><span class="num">06</span>Контур проверки: от типизации до мониторинга в проде<span class="done" data-page="06-verification-loop.html"></span></a></li>
+<li><a href="07-agentic-tdd.html"><span class="num">07</span>Агентный TDD: спецификация, перечень кейсов, мутанты и гарды<span class="done" data-page="07-agentic-tdd.html"></span></a></li>
+<li><a href="08-security.html"><span class="num">08</span>Безопасность: границы доступа, секреты, хуки-гарды, ненадёжный входной контент<span class="done" data-page="08-security.html"></span></a></li>
+<li><a href="09-sdd-frameworks.html"><span class="num">09</span>SDD-фреймворки: свой процесс, OpenSpec или Superpowers<span class="done" data-page="09-sdd-frameworks.html"></span></a></li>
+<li><a href="10-merge-decision.html"><span class="num">10</span>Решение о слиянии: ревью PR на доказательствах и проверка утверждений агента<span class="done" data-page="10-merge-decision.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 3. Команда, CI и прод</div><ul>
+<li><a href="11-team-tooling-and-plugins.html"><span class="num">11</span>Свой тулинг и plugin: выбор механизма, сборка, распространение в команде<span class="done" data-page="11-team-tooling-and-plugins.html"></span></a></li>
+<li><a href="12-parallel-worktrees.html"><span class="num">12</span>Параллелизм: worktrees для одновременной работы нескольких агентов<span class="done" data-page="12-parallel-worktrees.html"></span></a></li>
+<li><a href="13-headless-and-ci.html"><span class="num">13</span>Агент без человека: headless-режим, GitHub Actions, агент как ревьюер PR<span class="done" data-page="13-headless-and-ci.html"></span></a></li>
+<li><a href="14-agent-in-prod.html"><span class="num">14</span>Агент в проде: алерт → трейс → лог → код, read-only доступ к observability<span class="done" data-page="14-agent-in-prod.html"></span></a></li>
+<li><a href="15-incident-review.html" class="active"><span class="num">15</span>Разбор инцидента и «зелёный CI ≠ работает»: проверка утверждений агента в проде<span class="done" data-page="15-incident-review.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 4. Legacy-код</div><ul>
+<li><a href="16-exploring-codebase.html"><span class="num">16</span>Исследование кодовой базы с агентом<span class="done" data-page="16-exploring-codebase.html"></span></a></li>
+<li><a href="17-characterization-tests.html"><span class="num">17</span>Characterization-тесты как страховочная сеть<span class="done" data-page="17-characterization-tests.html"></span></a></li>
+<li><a href="18-refactor-small-steps.html"><span class="num">18</span>Рефакторинг и миграция малыми шагами<span class="done" data-page="18-refactor-small-steps.html"></span></a></li>
+</ul></nav>
+</aside>
+<main>
+<article data-page="15-incident-review.html">
+<h1 id="15-ci">15. Разбор инцидента и «зелёный CI ≠ работает»: проверка утверждений агента в проде</h1>
+<p><strong>Цель:</strong> довести расследование до доказанной причины и исправления, которое проверено в условиях, близких к проду, — и понять, почему CI его не поймал.
+<strong>Время:</strong> ~3 ч</p>
+<h2 id="_1">Теория</h2>
+<h3 id="ci">Почему CI был зелёным</h3>
+<p>У INC-412 классическая форма: каждая проверка в CI проходит, а сервис падает. Причины такого типа:</p>
+<table>
+<thead>
+<tr>
+<th>Почему CI не видит</th>
+<th>В orders-service</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>тесты не воспроизводят <strong>накопление</strong> (утечки, рост очередей)</td>
+<td>каждый тест — новый пул, ни один не делает больше 5 «плохих» запросов подряд</td>
+</tr>
+<tr>
+<td>тесты не моделируют <strong>поведение пользователей</strong></td>
+<td>фронтенд перестал переводить промокод в верхний регистр → резко выросла доля 422</td>
+</tr>
+<tr>
+<td>тесты проверяют статус, но не <strong>ресурсы</strong></td>
+<td><code>test_unknown_promo_is_rejected</code> проверяет <code>422</code>, но не <code>pool_free</code> после запроса</td>
+</tr>
+<tr>
+<td>конфигурация отличается</td>
+<td>в проде пул 5, в тестах никто не проверяет поведение на исчерпании</td>
+</tr>
+</tbody>
+</table>
+<p>Отсюда: для каждого класса прод-ошибок нужен свой тип проверки — тест на инвариант ресурса, smoke-проверка после деплоя, метрика с алертом.</p>
+<h3 id="_2">От гипотезы к доказательству</h3>
+<ol>
+<li><strong>Воспроизводящий тест</strong>, который падает на текущем коде по той причине, которую называет гипотеза. Для INC-412: пул размером 1, запрос с неизвестным промокодом, затем обычный заказ → ожидаем <code>201</code>, получаем <code>503</code>.</li>
+<li><strong>Исправление</strong>, после которого тест зелёный.</li>
+<li><strong>Проверка вне тестов</strong>: поднять сервис, прогнать сценарий из прода (smoke), убедиться по <code>/health</code>, что <code>pool_free</code> не падает.</li>
+<li><strong>Регрессия класса ошибок</strong>: нет ли того же паттерна в других местах.</li>
+</ol>
+<p>Утверждение агента «исправил утечку» проверяется не чтением diff'а, а пунктами 1–3.</p>
+<h3 id="_3">Постмортем без поиска виноватых</h3>
+<p>Короткий документ: хронология, влияние, причина (техническая + почему не поймали), что делаем, чтобы класс ошибок не повторился. Агент хорошо собирает хронологию из логов и черновик — выводы и действия формулируете вы.</p>
+<h2 id="_4">Практика</h2>
+<h3 id="1">Задание 1. Воспроизвести</h3>
+<p>Попросите <code>test-designer</code> написать тест для гипотезы из урока 14. Требования: тест падает на текущем коде с понятным сообщением; проверяет и статус, и <code>pool_free</code> в <code>/health</code>. Сохраните вывод в <code>notes/15.md</code>.</p>
+<h3 id="2">Задание 2. Исправить и закрыть класс ошибки</h3>
+<ol>
+<li>Исправьте <code>create_order</code>, чтобы соединение возвращалось на любом пути.</li>
+<li>Попросите агента найти все ручные <code>acquire()</code>/<code>release()</code> в проекте и предложить, как сделать неправильное использование невозможным (контекстный менеджер везде, правило в <code>.claude/rules/db.md</code>, проверка в <code>/verify</code> или кастомное правило линтера).</li>
+<li>Добавьте тест-инвариант: после <strong>любого</strong> запроса из набора (успешный, 404, 422, невалидный JSON) <code>pool_free</code> равен размеру пула.</li>
+<li>Исправьте P1 (регистр промокода) — это «триггер» инцидента со стороны пользователей.</li>
+</ol>
+<h3 id="3-ci">Задание 3. «Зелёный CI ≠ работает»</h3>
+<p>Сделайте <code>scripts/smoke.py</code>: поднимает сервис (<code>uvicorn</code> на свободном порту), прогоняет сценарий «10 заказов с промокодами в разном регистре, 10 с неизвестным, 10 обычных» и проверяет: ни одного <code>503</code>, <code>pool_free</code> в конце равен размеру пула, p95 &lt; 200 мс. Запустите smoke <strong>до</strong> и <strong>после</strong> исправления. Добавьте smoke отдельным job'ом в CI.</p>
+<h3 id="4">Задание 4. Постмортем</h3>
+<p>С помощью агента соберите <code>docs/postmortem-INC-412.md</code>: хронология из <code>app.log</code>, влияние, причина, почему CI не поймал, действия. Проверьте каждую временную метку по логу.</p>
+<h3 id="3">Итоговое задание модуля 3</h3>
+<p>Репозиторий, в котором:</p>
+<ul>
+<li>plugin команды подключён и описан;</li>
+<li>CI: <code>check.sh</code> + smoke + ревьюер PR + <code>@claude</code>;</li>
+<li>INC-412 закрыт PR'ом с воспроизводящим тестом, исправлением, инвариантом пула и постмортемом;</li>
+<li>в <code>README</code> — раздел «Как мы работаем с агентами»: механизмы, ограничения, кто что проверяет.</li>
+</ul>
+<h2 id="_5">Готово, когда</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="15-incident-review.html:1"> Тест воспроизводит INC-412 до исправления и проходит после.</label></li>
+<li class="task"><label><input type="checkbox" data-key="15-incident-review.html:2"> Инвариант пула проверяется для всех типов ответов.</label></li>
+<li class="task"><label><input type="checkbox" data-key="15-incident-review.html:3"> Smoke ловит проблему до исправления и проходит после; добавлен в CI.</label></li>
+<li class="task"><label><input type="checkbox" data-key="15-incident-review.html:4"> Постмортем с проверенной хронологией.</label></li>
+</ul>
+<h2 id="_6">Частые ошибки</h2>
+<ul>
+<li><strong>Исправить без воспроизводящего теста.</strong> Нельзя доказать, что исправлена именно причина.</li>
+<li><strong>Исправить только найденное место.</strong> Класс ошибки остаётся.</li>
+<li><strong>Постмортем, написанный агентом без вашей проверки.</strong> Хронология с ошибкой во времени обесценивает документ.</li>
+</ul>
+<h2 id="_7">Ссылки</h2>
+<ul>
+<li><a href="https://code.claude.com/docs/en/headless" target="_blank" rel="noopener">Headless: add Claude to a build script</a></li>
+<li><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Best practices: let Claude run without you</a></li>
+</ul>
+</article>
+<nav class="pager"><a class="prev" href="14-agent-in-prod.html">← 14. Агент в проде: алерт → трейс → лог → код, read-only доступ к observability</a><a class="next" href="16-exploring-codebase.html">16. Исследование кодовой базы с агентом →</a></nav>
+</main>
+</body>
+</html>

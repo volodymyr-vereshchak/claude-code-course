@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02. Ежедневный workflow: от исследования задачи до коммита — Claude Code для разработчиков</title>
+<link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem("ccc:sidebar")==="hidden")document.documentElement.classList.add("sb-hidden")}catch(e){}</script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<input type="checkbox" id="menu-toggle">
+<label for="menu-toggle" class="menu-btn" title="Оглавление">☰</label>
+<button class="sb-toggle" type="button" title="Скрыть / показать панель"></button>
+<aside class="sidebar">
+  <a class="book-title" href="index.html">Claude Code для разработчиков</a>
+  <div class="book-sub">Делегируй код агенту — отвечай за прод</div>
+  <div class="progress"><div class="bar"><span></span></div><small></small></div>
+  <nav class="toc"><ul>
+<li><a href="index.html">О курсе<span class="done" data-page="index.html"></span></a></li>
+<li><a href="practice.html">Учебный проект<span class="done" data-page="practice.html"></span></a></li>
+<li><a href="reference.html">Эталонные решения<span class="done" data-page="reference.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 1. Базовый workflow</div><ul>
+<li><a href="01-agent-loop-and-install.html"><span class="num">01</span>Агентный цикл и установка<span class="done" data-page="01-agent-loop-and-install.html"></span></a></li>
+<li><a href="02-daily-workflow.html" class="active"><span class="num">02</span>Ежедневный workflow: от исследования задачи до коммита<span class="done" data-page="02-daily-workflow.html"></span></a></li>
+<li><a href="03-claude-md-and-agents-md.html"><span class="num">03</span>CLAUDE.md и AGENTS.md: иерархия инструкций и правила для частей проекта<span class="done" data-page="03-claude-md-and-agents-md.html"></span></a></li>
+<li><a href="04-memory-between-sessions.html"><span class="num">04</span>Память между сессиями<span class="done" data-page="04-memory-between-sessions.html"></span></a></li>
+<li><a href="05-context-engineering.html"><span class="num">05</span>Context engineering: что попадает в сессию, сжатие, субагенты<span class="done" data-page="05-context-engineering.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 2. Контур самопроверки</div><ul>
+<li><a href="06-verification-loop.html"><span class="num">06</span>Контур проверки: от типизации до мониторинга в проде<span class="done" data-page="06-verification-loop.html"></span></a></li>
+<li><a href="07-agentic-tdd.html"><span class="num">07</span>Агентный TDD: спецификация, перечень кейсов, мутанты и гарды<span class="done" data-page="07-agentic-tdd.html"></span></a></li>
+<li><a href="08-security.html"><span class="num">08</span>Безопасность: границы доступа, секреты, хуки-гарды, ненадёжный входной контент<span class="done" data-page="08-security.html"></span></a></li>
+<li><a href="09-sdd-frameworks.html"><span class="num">09</span>SDD-фреймворки: свой процесс, OpenSpec или Superpowers<span class="done" data-page="09-sdd-frameworks.html"></span></a></li>
+<li><a href="10-merge-decision.html"><span class="num">10</span>Решение о слиянии: ревью PR на доказательствах и проверка утверждений агента<span class="done" data-page="10-merge-decision.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 3. Команда, CI и прод</div><ul>
+<li><a href="11-team-tooling-and-plugins.html"><span class="num">11</span>Свой тулинг и plugin: выбор механизма, сборка, распространение в команде<span class="done" data-page="11-team-tooling-and-plugins.html"></span></a></li>
+<li><a href="12-parallel-worktrees.html"><span class="num">12</span>Параллелизм: worktrees для одновременной работы нескольких агентов<span class="done" data-page="12-parallel-worktrees.html"></span></a></li>
+<li><a href="13-headless-and-ci.html"><span class="num">13</span>Агент без человека: headless-режим, GitHub Actions, агент как ревьюер PR<span class="done" data-page="13-headless-and-ci.html"></span></a></li>
+<li><a href="14-agent-in-prod.html"><span class="num">14</span>Агент в проде: алерт → трейс → лог → код, read-only доступ к observability<span class="done" data-page="14-agent-in-prod.html"></span></a></li>
+<li><a href="15-incident-review.html"><span class="num">15</span>Разбор инцидента и «зелёный CI ≠ работает»: проверка утверждений агента в проде<span class="done" data-page="15-incident-review.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 4. Legacy-код</div><ul>
+<li><a href="16-exploring-codebase.html"><span class="num">16</span>Исследование кодовой базы с агентом<span class="done" data-page="16-exploring-codebase.html"></span></a></li>
+<li><a href="17-characterization-tests.html"><span class="num">17</span>Characterization-тесты как страховочная сеть<span class="done" data-page="17-characterization-tests.html"></span></a></li>
+<li><a href="18-refactor-small-steps.html"><span class="num">18</span>Рефакторинг и миграция малыми шагами<span class="done" data-page="18-refactor-small-steps.html"></span></a></li>
+</ul></nav>
+</aside>
+<main>
+<article data-page="02-daily-workflow.html">
+<h1 id="02-workflow">02. Ежедневный workflow: от исследования задачи до коммита</h1>
+<p><strong>Цель:</strong> выстроить повторяемый процесс «исследовать → спланировать → реализовать → проверить → закоммитить», в котором каждая фаза заканчивается чем-то проверяемым.
+<strong>Время:</strong> ~2 ч</p>
+<h2 id="_1">Теория</h2>
+<h3 id="_2">Пять фаз</h3>
+<table>
+<thead>
+<tr>
+<th>Фаза</th>
+<th>Что делает агент</th>
+<th>Что делаете вы</th>
+<th>Артефакт</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Исследование</td>
+<td>читает код, ищет связи</td>
+<td>задаёте вопросы, отмечаете неверное</td>
+<td>понимание + список затронутых файлов</td>
+</tr>
+<tr>
+<td>2. План</td>
+<td>предлагает шаги (Plan mode)</td>
+<td>правите план, режете лишнее</td>
+<td>план с тестами</td>
+</tr>
+<tr>
+<td>3. Реализация</td>
+<td>пишет тест, потом код</td>
+<td>прерываете при отклонении</td>
+<td>diff</td>
+</tr>
+<tr>
+<td>4. Проверка</td>
+<td>запускает <code>check.sh</code></td>
+<td>читаете diff и вывод проверок</td>
+<td>зелёные проверки + ваше «ок»</td>
+</tr>
+<tr>
+<td>5. Коммит</td>
+<td>пишет сообщение</td>
+<td>проверяете, что в коммите только нужное</td>
+<td>коммит</td>
+</tr>
+</tbody>
+</table>
+<p>Самая частая ошибка — пропустить фазы 1 и 2 и сразу просить «сделай». Агент сделает — но решит много мелких вопросов за вас, и вы узнаете об этом на ревью.</p>
+<h3 id="_3">Как формулировать задачу</h3>
+<p>Хорошая задача для агента содержит то, <strong>чего он не видит сам</strong>:</p>
+<ul>
+<li><em>Зачем</em> — бизнес-причина, а не только «что».</li>
+<li><em>Ограничения</em> — что нельзя трогать, какой стиль, какие зависимости запрещены.</li>
+<li><em>Критерий готовности</em> — какая команда должна стать зелёной и какой тест появится.</li>
+<li><em>Ссылки</em> — <code>@app/pricing.py</code>, <code>@SPEC.md</code>: агент прочитает указанные файлы сразу.</li>
+</ul>
+<p>Плохо: «почини скидки».
+Хорошо: «По <code>@SPEC.md</code> S3 скидка округляется half-up, а клиент видит 52 вместо 53 копеек на заказе 105 коп. со скидкой 50%. Сначала напиши падающий тест в <code>tests/test_pricing.py</code>, покажи мне его вывод, потом исправь <code>@app/pricing.py</code>. Готово, когда <code>./scripts/check.sh</code> зелёный».</p>
+<h3 id="plan-mode">Plan mode как отдельная фаза</h3>
+<p><code>Shift+Tab</code> → Plan. Агент только читает и пишет план. План — дешёвое место для исправлений: поправить шаг плана стоит одного сообщения, поправить реализацию — отката и повторной работы. Проверяйте в плане:</p>
+<ul>
+<li>есть ли тест <strong>до</strong> правки кода;</li>
+<li>не затрагивает ли план файлы, которые не должен;</li>
+<li>указана ли команда проверки.</li>
+</ul>
+<h3 id="_4">Коммиты</h3>
+<p>Попросите агента закоммитить — он посмотрит <code>git status</code>, <code>git diff</code> и составит сообщение. Ваша работа — проверить, <strong>что</strong> попало в коммит: случайные файлы, отладочные <code>print</code>, изменённые тесты, о которых вы не просили.</p>
+<p>Одна задача — одна ветка — небольшие коммиты. Это пригодится в модуле 3, когда агентов станет несколько.</p>
+<h2 id="_5">Практика</h2>
+<h3 id="1">Задание 1. Полный цикл на маленькой задаче</h3>
+<p>Задача: <code>GET /health</code> должен дополнительно возвращать версию сервиса из <code>pyproject.toml</code> (<code>"version": "0.3.0"</code>).</p>
+<ol>
+<li><strong>Исследование.</strong> Спросите агента, где лучше брать версию и какие есть варианты. Не давайте ему писать код.</li>
+<li><strong>План.</strong> Переключитесь в Plan mode, попросите план с тестом. Внесите минимум одну правку в план.</li>
+<li><strong>Реализация.</strong> Вернитесь в Manual, дайте реализовать.</li>
+<li><strong>Проверка.</strong> Попросите запустить <code>./scripts/check.sh</code>. Прочитайте diff сами (<code>git diff</code>).</li>
+<li><strong>Коммит.</strong> Попросите закоммитить с сообщением по Conventional Commits.</li>
+</ol>
+<h3 id="2">Задание 2. Плохой промпт против хорошего</h3>
+<p>В новой ветке дайте агенту промпт «почини пагинацию». Сохраните результат (<code>git stash</code> или отдельная ветка). Затем <code>/clear</code> и дайте промпт по шаблону выше со ссылкой на <code>SPEC.md</code> L1–L2. Сравните два diff'а в <code>notes/02.md</code>: что агент «решил за вас» в первом случае?</p>
+<blockquote>
+<p>Пагинация действительно сломана. Если агент в первом случае этого не заметил и «улучшил» что-то другое — это и есть урок.</p>
+</blockquote>
+<h2 id="_6">Готово, когда</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="02-daily-workflow.html:1"> В истории git есть коммит с версией в <code>/health</code> и тестом на неё.</label></li>
+<li class="task"><label><input type="checkbox" data-key="02-daily-workflow.html:2"> В <code>notes/02.md</code> — сравнение двух промптов с конкретными различиями в diff.</label></li>
+<li class="task"><label><input type="checkbox" data-key="02-daily-workflow.html:3"> Вы можете назвать, в какой фазе ловится каждая из найденных проблем.</label></li>
+</ul>
+<h2 id="_7">Частые ошибки</h2>
+<ul>
+<li><strong>Принять diff, не читая.</strong> Зелёные тесты не означают, что изменено только нужное.</li>
+<li><strong>Длинная сессия на всё подряд.</strong> Между независимыми задачами — <code>/clear</code> (подробнее в уроке 05).</li>
+<li><strong>Коммит «одним куском» в конце дня.</strong> Агенту и ревьюеру проще с маленькими.</li>
+</ul>
+<h2 id="_8">Ссылки</h2>
+<ul>
+<li><a href="https://code.claude.com/docs/en/common-workflows" target="_blank" rel="noopener">Common workflows</a></li>
+<li><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Best practices</a></li>
+</ul>
+</article>
+<nav class="pager"><a class="prev" href="01-agent-loop-and-install.html">← 01. Агентный цикл и установка</a><a class="next" href="03-claude-md-and-agents-md.html">03. CLAUDE.md и AGENTS.md: иерархия инструкций и правила для частей проекта →</a></nav>
+</main>
+</body>
+</html>

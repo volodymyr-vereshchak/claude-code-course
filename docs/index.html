@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code для разработчиков</title>
+<link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem("ccc:sidebar")==="hidden")document.documentElement.classList.add("sb-hidden")}catch(e){}</script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<input type="checkbox" id="menu-toggle">
+<label for="menu-toggle" class="menu-btn" title="Оглавление">☰</label>
+<button class="sb-toggle" type="button" title="Скрыть / показать панель"></button>
+<aside class="sidebar">
+  <a class="book-title" href="index.html">Claude Code для разработчиков</a>
+  <div class="book-sub">Делегируй код агенту — отвечай за прод</div>
+  <div class="progress"><div class="bar"><span></span></div><small></small></div>
+  <nav class="toc"><ul>
+<li><a href="index.html" class="active">О курсе<span class="done" data-page="index.html"></span></a></li>
+<li><a href="practice.html">Учебный проект<span class="done" data-page="practice.html"></span></a></li>
+<li><a href="reference.html">Эталонные решения<span class="done" data-page="reference.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 1. Базовый workflow</div><ul>
+<li><a href="01-agent-loop-and-install.html"><span class="num">01</span>Агентный цикл и установка<span class="done" data-page="01-agent-loop-and-install.html"></span></a></li>
+<li><a href="02-daily-workflow.html"><span class="num">02</span>Ежедневный workflow: от исследования задачи до коммита<span class="done" data-page="02-daily-workflow.html"></span></a></li>
+<li><a href="03-claude-md-and-agents-md.html"><span class="num">03</span>CLAUDE.md и AGENTS.md: иерархия инструкций и правила для частей проекта<span class="done" data-page="03-claude-md-and-agents-md.html"></span></a></li>
+<li><a href="04-memory-between-sessions.html"><span class="num">04</span>Память между сессиями<span class="done" data-page="04-memory-between-sessions.html"></span></a></li>
+<li><a href="05-context-engineering.html"><span class="num">05</span>Context engineering: что попадает в сессию, сжатие, субагенты<span class="done" data-page="05-context-engineering.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 2. Контур самопроверки</div><ul>
+<li><a href="06-verification-loop.html"><span class="num">06</span>Контур проверки: от типизации до мониторинга в проде<span class="done" data-page="06-verification-loop.html"></span></a></li>
+<li><a href="07-agentic-tdd.html"><span class="num">07</span>Агентный TDD: спецификация, перечень кейсов, мутанты и гарды<span class="done" data-page="07-agentic-tdd.html"></span></a></li>
+<li><a href="08-security.html"><span class="num">08</span>Безопасность: границы доступа, секреты, хуки-гарды, ненадёжный входной контент<span class="done" data-page="08-security.html"></span></a></li>
+<li><a href="09-sdd-frameworks.html"><span class="num">09</span>SDD-фреймворки: свой процесс, OpenSpec или Superpowers<span class="done" data-page="09-sdd-frameworks.html"></span></a></li>
+<li><a href="10-merge-decision.html"><span class="num">10</span>Решение о слиянии: ревью PR на доказательствах и проверка утверждений агента<span class="done" data-page="10-merge-decision.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 3. Команда, CI и прод</div><ul>
+<li><a href="11-team-tooling-and-plugins.html"><span class="num">11</span>Свой тулинг и plugin: выбор механизма, сборка, распространение в команде<span class="done" data-page="11-team-tooling-and-plugins.html"></span></a></li>
+<li><a href="12-parallel-worktrees.html"><span class="num">12</span>Параллелизм: worktrees для одновременной работы нескольких агентов<span class="done" data-page="12-parallel-worktrees.html"></span></a></li>
+<li><a href="13-headless-and-ci.html"><span class="num">13</span>Агент без человека: headless-режим, GitHub Actions, агент как ревьюер PR<span class="done" data-page="13-headless-and-ci.html"></span></a></li>
+<li><a href="14-agent-in-prod.html"><span class="num">14</span>Агент в проде: алерт → трейс → лог → код, read-only доступ к observability<span class="done" data-page="14-agent-in-prod.html"></span></a></li>
+<li><a href="15-incident-review.html"><span class="num">15</span>Разбор инцидента и «зелёный CI ≠ работает»: проверка утверждений агента в проде<span class="done" data-page="15-incident-review.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 4. Legacy-код</div><ul>
+<li><a href="16-exploring-codebase.html"><span class="num">16</span>Исследование кодовой базы с агентом<span class="done" data-page="16-exploring-codebase.html"></span></a></li>
+<li><a href="17-characterization-tests.html"><span class="num">17</span>Characterization-тесты как страховочная сеть<span class="done" data-page="17-characterization-tests.html"></span></a></li>
+<li><a href="18-refactor-small-steps.html"><span class="num">18</span>Рефакторинг и миграция малыми шагами<span class="done" data-page="18-refactor-small-steps.html"></span></a></li>
+</ul></nav>
+</aside>
+<main>
+<article data-page="index.html">
+<h1 id="claude-code">Claude Code для разработчиков: делегируй код агенту, отвечай за то, что уходит в прод</h1>
+<p>Практический курс для разработчиков с опытом от года. Не «как писать код с AI», а как <strong>проверять</strong> код, который пишет агент, ограничивать его права и встраивать его в командный процесс — от тикета до PR и разбора инцидента в проде.</p>
+<p>Стек практики — Python (FastAPI, pytest, ruff, mypy). Все задания выполняются на учебном сервисе <a href="practice.html"><code>practice/</code></a>, в котором намеренно спрятаны баги, не пойманные тестами, и подготовлен инцидент.</p>
+<blockquote>
+<p>Независимый курс. Структура тем вдохновлена публичной программой курса Mate Academy «Claude Code для розробників»; все уроки, задания и учебный проект написаны с нуля.</p>
+</blockquote>
+<h2 id="_1">Для кого</h2>
+<ul>
+<li>backend / full-stack разработчики с опытом коммерческой разработки от года;</li>
+<li>уверенно работаете с git и проходите code review;</li>
+<li>желательно: уже пробовали Claude Code, Codex, Cursor или другой coding-агент.</li>
+</ul>
+<p>Нужно: Claude Code (подписка Pro/Max/Team/Enterprise или ключ Claude Console), Python 3.11+, git, аккаунт GitHub. Документация инструментов — на английском.</p>
+<h2 id="_2">Как проходить</h2>
+<ol>
+<li>Подготовьте учебный проект по <a href="practice.html"><code>practice/README.md</code></a> — отдельный git-репозиторий.</li>
+<li>Идите по урокам по порядку: каждый опирается на артефакты предыдущих.</li>
+<li>Заметки и результаты экспериментов — в <code>notes/</code> вашего репозитория (<code>notes/01.md</code>, …). Они и есть доказательства выполнения.</li>
+<li>Эталонные конфигурации — в <a href="reference.html"><code>reference/</code></a>. Открывайте <strong>после</strong> своей попытки.</li>
+</ol>
+<p>Каждый урок: цель → теория → практика → критерии «готово» → частые ошибки → ссылки на документацию. Общий объём — около 40 часов, ~2 месяца в своём темпе.</p>
+<h2 id="_3">Программа</h2>
+<h3 id="1-claude-code-workflow">Модуль 1. Claude Code: базовый workflow</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Урок</th>
+<th>Артефакт</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><a href="01-agent-loop-and-install.html">Агентный цикл и установка</a></td>
+<td>рабочее окружение, наблюдения за циклом</td>
+</tr>
+<tr>
+<td>02</td>
+<td><a href="02-daily-workflow.html">Ежедневный workflow: от исследования задачи до коммита</a></td>
+<td>коммит по пяти фазам</td>
+</tr>
+<tr>
+<td>03</td>
+<td><a href="03-claude-md-and-agents-md.html">CLAUDE.md и AGENTS.md: иерархия инструкций</a></td>
+<td>проверенные инструкции и rules</td>
+</tr>
+<tr>
+<td>04</td>
+<td><a href="04-memory-between-sessions.html">Память между сессиями</a></td>
+<td>файл передачи, хук после сжатия</td>
+</tr>
+<tr>
+<td>05</td>
+<td><a href="05-context-engineering.html">Context engineering: контекст, сжатие, субагенты</a></td>
+<td>замеры <code>/context</code>, итог модуля</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-ai-">Модуль 2. Контур самопроверки и ответственность за AI-код</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Урок</th>
+<th>Артефакт</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>06</td>
+<td><a href="06-verification-loop.html">Контур проверки: от типов до мониторинга</a></td>
+<td><code>/verify</code>, Stop-хук</td>
+</tr>
+<tr>
+<td>07</td>
+<td><a href="07-agentic-tdd.html">Агентный TDD: спецификация, кейсы, мутанты, гарды</a></td>
+<td>test-designer, 4 бага закрыты, mutmut</td>
+</tr>
+<tr>
+<td>08</td>
+<td><a href="08-security.html">Безопасность: доступ, секреты, хуки, недоверенный ввод</a></td>
+<td>permissions, гарды, эксперимент с injection</td>
+</tr>
+<tr>
+<td>09</td>
+<td><a href="09-sdd-frameworks.html">SDD-фреймворки: свой процесс, OpenSpec или Superpowers</a></td>
+<td>фича по спецификации, ADR</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="10-merge-decision.html">Решение о слиянии: ревью на доказательствах</a></td>
+<td>code-reviewer, PR модуля</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3">Модуль 3. Тулинг команды, агент без человека и прод</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Урок</th>
+<th>Артефакт</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11</td>
+<td><a href="11-team-tooling-and-plugins.html">Свой тулинг и plugin</a></td>
+<td>plugin команды</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="12-parallel-worktrees.html">Параллелизм: worktrees</a></td>
+<td>3 агента параллельно, выбор из двух реализаций</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="13-headless-and-ci.html">Агент без человека: headless, GitHub Actions, ревьюер PR</a></td>
+<td><code>claude -p</code> со схемой, <code>@claude</code>, ревью в CI</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="14-agent-in-prod.html">Агент в проде: алерт → трейс → лог → код</a></td>
+<td>расследование INC-412</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="15-incident-review.html">Разбор инцидента и «зелёный CI ≠ работает»</a></td>
+<td>воспроизводящий тест, smoke, постмортем</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-legacy-">Модуль 4. Legacy-код с агентом</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Урок</th>
+<th>Артефакт</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16</td>
+<td><a href="16-exploring-codebase.html">Исследование кодовой базы с агентом</a></td>
+<td>проверенная карта модуля</td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="17-characterization-tests.html">Characterization-тесты как страховочная сеть</a></td>
+<td><code>/characterize</code>, golden master</td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="18-refactor-small-steps.html">Рефакторинг и миграция малыми шагами</a></td>
+<td>рефакторинг, strangler, итог курса</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_4">Инструменты курса</h2>
+<p>Claude Code CLI · CLAUDE.md / AGENTS.md / rules · субагенты · skills · hooks · MCP · plugins · git worktrees · headless-режим · GitHub Actions · pytest · hypothesis · mutmut · ruff · mypy</p>
+<h2 id="_5">Результат</h2>
+<p>Ваш собственный workflow в Claude Code от тикета до PR, где на каждом шаге понятно, <strong>кто и чем проверяет</strong> результат агента: типы, линтер, тесты, мутанты, хуки, субагент-ревьюер, CI, smoke — и вы.</p>
+<h2 id="_6">Если вы ведёте курс для команды</h2>
+<ul>
+<li>Уроки 01–05 можно пройти за неделю вводным потоком; 06–10 — основа, на них стоит тратить больше всего времени.</li>
+<li>Хороший формат разбора — раз в две недели: участники показывают <code>notes/</code> с самыми неожиданными ошибками агента и как их поймали.</li>
+<li>Модуль 3 удобно делать на одном общем репозитории команды: plugin и CI сразу становятся общими.</li>
+</ul>
+<h2 id="_7">Сайт курса</h2>
+<p>Уроки опубликованы как сайт: https://volodymyr-vereshchak.github.io/claude-code-course/ — с оглавлением, тёмной темой и отметками прогресса по чек-листам «Готово, когда» (хранятся в браузере).</p>
+<p>Сайт лежит в <code>docs/</code> и собирается из Markdown: после правки уроков выполните</p>
+<pre><code class="language-bash">pip install markdown
+python tools/build_site.py
+</code></pre>
+<p>и закоммитьте <code>docs/</code>. GitHub Pages: Settings → Pages → Deploy from a branch → <code>main</code> / <code>/docs</code>.</p>
+</article>
+<nav class="pager"><a class="next" href="01-agent-loop-and-install.html">01. Агентный цикл и установка →</a></nav>
+</main>
+</body>
+</html>

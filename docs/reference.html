@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Эталонная конфигурация — Claude Code для разработчиков</title>
+<link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem("ccc:sidebar")==="hidden")document.documentElement.classList.add("sb-hidden")}catch(e){}</script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<input type="checkbox" id="menu-toggle">
+<label for="menu-toggle" class="menu-btn" title="Оглавление">☰</label>
+<button class="sb-toggle" type="button" title="Скрыть / показать панель"></button>
+<aside class="sidebar">
+  <a class="book-title" href="index.html">Claude Code для разработчиков</a>
+  <div class="book-sub">Делегируй код агенту — отвечай за прод</div>
+  <div class="progress"><div class="bar"><span></span></div><small></small></div>
+  <nav class="toc"><ul>
+<li><a href="index.html">О курсе<span class="done" data-page="index.html"></span></a></li>
+<li><a href="practice.html">Учебный проект<span class="done" data-page="practice.html"></span></a></li>
+<li><a href="reference.html" class="active">Эталонные решения<span class="done" data-page="reference.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 1. Базовый workflow</div><ul>
+<li><a href="01-agent-loop-and-install.html"><span class="num">01</span>Агентный цикл и установка<span class="done" data-page="01-agent-loop-and-install.html"></span></a></li>
+<li><a href="02-daily-workflow.html"><span class="num">02</span>Ежедневный workflow: от исследования задачи до коммита<span class="done" data-page="02-daily-workflow.html"></span></a></li>
+<li><a href="03-claude-md-and-agents-md.html"><span class="num">03</span>CLAUDE.md и AGENTS.md: иерархия инструкций и правила для частей проекта<span class="done" data-page="03-claude-md-and-agents-md.html"></span></a></li>
+<li><a href="04-memory-between-sessions.html"><span class="num">04</span>Память между сессиями<span class="done" data-page="04-memory-between-sessions.html"></span></a></li>
+<li><a href="05-context-engineering.html"><span class="num">05</span>Context engineering: что попадает в сессию, сжатие, субагенты<span class="done" data-page="05-context-engineering.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 2. Контур самопроверки</div><ul>
+<li><a href="06-verification-loop.html"><span class="num">06</span>Контур проверки: от типизации до мониторинга в проде<span class="done" data-page="06-verification-loop.html"></span></a></li>
+<li><a href="07-agentic-tdd.html"><span class="num">07</span>Агентный TDD: спецификация, перечень кейсов, мутанты и гарды<span class="done" data-page="07-agentic-tdd.html"></span></a></li>
+<li><a href="08-security.html"><span class="num">08</span>Безопасность: границы доступа, секреты, хуки-гарды, ненадёжный входной контент<span class="done" data-page="08-security.html"></span></a></li>
+<li><a href="09-sdd-frameworks.html"><span class="num">09</span>SDD-фреймворки: свой процесс, OpenSpec или Superpowers<span class="done" data-page="09-sdd-frameworks.html"></span></a></li>
+<li><a href="10-merge-decision.html"><span class="num">10</span>Решение о слиянии: ревью PR на доказательствах и проверка утверждений агента<span class="done" data-page="10-merge-decision.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 3. Команда, CI и прод</div><ul>
+<li><a href="11-team-tooling-and-plugins.html"><span class="num">11</span>Свой тулинг и plugin: выбор механизма, сборка, распространение в команде<span class="done" data-page="11-team-tooling-and-plugins.html"></span></a></li>
+<li><a href="12-parallel-worktrees.html"><span class="num">12</span>Параллелизм: worktrees для одновременной работы нескольких агентов<span class="done" data-page="12-parallel-worktrees.html"></span></a></li>
+<li><a href="13-headless-and-ci.html"><span class="num">13</span>Агент без человека: headless-режим, GitHub Actions, агент как ревьюер PR<span class="done" data-page="13-headless-and-ci.html"></span></a></li>
+<li><a href="14-agent-in-prod.html"><span class="num">14</span>Агент в проде: алерт → трейс → лог → код, read-only доступ к observability<span class="done" data-page="14-agent-in-prod.html"></span></a></li>
+<li><a href="15-incident-review.html"><span class="num">15</span>Разбор инцидента и «зелёный CI ≠ работает»: проверка утверждений агента в проде<span class="done" data-page="15-incident-review.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 4. Legacy-код</div><ul>
+<li><a href="16-exploring-codebase.html"><span class="num">16</span>Исследование кодовой базы с агентом<span class="done" data-page="16-exploring-codebase.html"></span></a></li>
+<li><a href="17-characterization-tests.html"><span class="num">17</span>Characterization-тесты как страховочная сеть<span class="done" data-page="17-characterization-tests.html"></span></a></li>
+<li><a href="18-refactor-small-steps.html"><span class="num">18</span>Рефакторинг и миграция малыми шагами<span class="done" data-page="18-refactor-small-steps.html"></span></a></li>
+</ul></nav>
+</aside>
+<main>
+<article data-page="reference.html">
+<h1 id="_1">Эталонная конфигурация</h1>
+<p>Здесь лежат «ответы»: готовые <code>CLAUDE.md</code>, настройки, хуки, субагенты, skills и workflow'ы, которые вы строите по ходу курса.</p>
+<p><strong>Открывайте только после собственной попытки.</strong> Ценность заданий в том, чтобы вы сами столкнулись с тем, где агент ошибается, и сами придумали, как это ловить. Эталон — для сверки.</p>
+<p>Раскладка повторяет корень репозитория <code>orders-service</code>:</p>
+<pre><code>reference/
+├── AGENTS.md                      # урок 03 — правила, общие для любых агентов
+├── CLAUDE.md                      # урок 03 — то, что специфично для Claude Code
+├── .claude/
+│   ├── settings.json              # уроки 06, 08 — разрешения и хуки
+│   ├── rules/db.md                # урок 03 — правила только для слоя БД
+│   ├── hooks/
+│   │   ├── protect_files.py       # урок 08 — запрет правок .env, SPEC.md, incidents/
+│   │   ├── guard_bash.py          # урок 08 — опасные shell-команды
+│   │   ├── only_tests.py          # урок 07 — test-designer пишет только в tests/
+│   │   └── stop_checks.sh         # урок 06 — агент не «заканчивает» при красных проверках
+│   ├── agents/
+│   │   ├── code-reviewer.md       # урок 10
+│   │   ├── test-designer.md       # урок 07
+│   │   └── incident-investigator.md  # урок 14
+│   └── skills/
+│       ├── verify/SKILL.md        # урок 06
+│       ├── spec-check/SKILL.md    # урок 09
+│       └── characterize/SKILL.md  # урок 17
+├── .github/workflows/
+│   ├── claude.yml                 # урок 13 — @claude в issue/PR
+│   └── claude-review.yml          # урок 13 — агент как ревьюер PR
+├── scripts/headless_triage.sh     # урок 13 — `claude -p` в скрипте
+└── plugin/orders-toolkit/         # урок 11 — всё выше, упакованное в plugin
+</code></pre>
+<p>Перед копированием сделайте хуки исполняемыми: <code>chmod +x .claude/hooks/*</code>.</p>
+</article>
+<nav class="pager"><a class="prev" href="practice.html">← Учебный проект</a></nav>
+</main>
+</body>
+</html>

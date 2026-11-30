@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01. Агентный цикл и установка — Claude Code для разработчиков</title>
+<link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem("ccc:sidebar")==="hidden")document.documentElement.classList.add("sb-hidden")}catch(e){}</script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<input type="checkbox" id="menu-toggle">
+<label for="menu-toggle" class="menu-btn" title="Оглавление">☰</label>
+<button class="sb-toggle" type="button" title="Скрыть / показать панель"></button>
+<aside class="sidebar">
+  <a class="book-title" href="index.html">Claude Code для разработчиков</a>
+  <div class="book-sub">Делегируй код агенту — отвечай за прод</div>
+  <div class="progress"><div class="bar"><span></span></div><small></small></div>
+  <nav class="toc"><ul>
+<li><a href="index.html">О курсе<span class="done" data-page="index.html"></span></a></li>
+<li><a href="practice.html">Учебный проект<span class="done" data-page="practice.html"></span></a></li>
+<li><a href="reference.html">Эталонные решения<span class="done" data-page="reference.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 1. Базовый workflow</div><ul>
+<li><a href="01-agent-loop-and-install.html" class="active"><span class="num">01</span>Агентный цикл и установка<span class="done" data-page="01-agent-loop-and-install.html"></span></a></li>
+<li><a href="02-daily-workflow.html"><span class="num">02</span>Ежедневный workflow: от исследования задачи до коммита<span class="done" data-page="02-daily-workflow.html"></span></a></li>
+<li><a href="03-claude-md-and-agents-md.html"><span class="num">03</span>CLAUDE.md и AGENTS.md: иерархия инструкций и правила для частей проекта<span class="done" data-page="03-claude-md-and-agents-md.html"></span></a></li>
+<li><a href="04-memory-between-sessions.html"><span class="num">04</span>Память между сессиями<span class="done" data-page="04-memory-between-sessions.html"></span></a></li>
+<li><a href="05-context-engineering.html"><span class="num">05</span>Context engineering: что попадает в сессию, сжатие, субагенты<span class="done" data-page="05-context-engineering.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 2. Контур самопроверки</div><ul>
+<li><a href="06-verification-loop.html"><span class="num">06</span>Контур проверки: от типизации до мониторинга в проде<span class="done" data-page="06-verification-loop.html"></span></a></li>
+<li><a href="07-agentic-tdd.html"><span class="num">07</span>Агентный TDD: спецификация, перечень кейсов, мутанты и гарды<span class="done" data-page="07-agentic-tdd.html"></span></a></li>
+<li><a href="08-security.html"><span class="num">08</span>Безопасность: границы доступа, секреты, хуки-гарды, ненадёжный входной контент<span class="done" data-page="08-security.html"></span></a></li>
+<li><a href="09-sdd-frameworks.html"><span class="num">09</span>SDD-фреймворки: свой процесс, OpenSpec или Superpowers<span class="done" data-page="09-sdd-frameworks.html"></span></a></li>
+<li><a href="10-merge-decision.html"><span class="num">10</span>Решение о слиянии: ревью PR на доказательствах и проверка утверждений агента<span class="done" data-page="10-merge-decision.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 3. Команда, CI и прод</div><ul>
+<li><a href="11-team-tooling-and-plugins.html"><span class="num">11</span>Свой тулинг и plugin: выбор механизма, сборка, распространение в команде<span class="done" data-page="11-team-tooling-and-plugins.html"></span></a></li>
+<li><a href="12-parallel-worktrees.html"><span class="num">12</span>Параллелизм: worktrees для одновременной работы нескольких агентов<span class="done" data-page="12-parallel-worktrees.html"></span></a></li>
+<li><a href="13-headless-and-ci.html"><span class="num">13</span>Агент без человека: headless-режим, GitHub Actions, агент как ревьюер PR<span class="done" data-page="13-headless-and-ci.html"></span></a></li>
+<li><a href="14-agent-in-prod.html"><span class="num">14</span>Агент в проде: алерт → трейс → лог → код, read-only доступ к observability<span class="done" data-page="14-agent-in-prod.html"></span></a></li>
+<li><a href="15-incident-review.html"><span class="num">15</span>Разбор инцидента и «зелёный CI ≠ работает»: проверка утверждений агента в проде<span class="done" data-page="15-incident-review.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 4. Legacy-код</div><ul>
+<li><a href="16-exploring-codebase.html"><span class="num">16</span>Исследование кодовой базы с агентом<span class="done" data-page="16-exploring-codebase.html"></span></a></li>
+<li><a href="17-characterization-tests.html"><span class="num">17</span>Characterization-тесты как страховочная сеть<span class="done" data-page="17-characterization-tests.html"></span></a></li>
+<li><a href="18-refactor-small-steps.html"><span class="num">18</span>Рефакторинг и миграция малыми шагами<span class="done" data-page="18-refactor-small-steps.html"></span></a></li>
+</ul></nav>
+</aside>
+<main>
+<article data-page="01-agent-loop-and-install.html">
+<h1 id="01">01. Агентный цикл и установка</h1>
+<p><strong>Цель:</strong> понимать, что делает Claude Code между вашим сообщением и ответом, и установить его так, чтобы им было удобно управлять.
+<strong>Время:</strong> ~1,5 ч</p>
+<h2 id="_1">Теория</h2>
+<h3 id="_2">Агент — это цикл, а не автодополнение</h3>
+<p>Чат-ассистент отвечает текстом. Coding-агент работает <strong>циклом</strong>:</p>
+<pre><code>задача → собрать контекст → действовать (инструмент) → проверить результат → снова…
+          (Read, Grep,        (Edit, Write,             (Bash: тесты,
+           Glob, Bash)         Bash)                     линтер)
+</code></pre>
+<p>На каждом шаге модель решает, какой инструмент вызвать, получает результат и решает, что делать дальше. Цикл заканчивается, когда модель считает задачу решённой — <strong>и это ключевое слово: «считает»</strong>. Весь курс — о том, как сделать так, чтобы «считает» совпадало с «решено на самом деле».</p>
+<p>Три следствия для практики:</p>
+<ol>
+<li><strong>Качество результата ограничено качеством проверок, доступных агенту.</strong> Если в проекте нет команды, которая честно говорит «сломано», агент не узнает, что сломал.</li>
+<li><strong>Агент видит только то, что прочитал.</strong> Он не «знает» ваш проект — каждую сессию собирает картину заново из файлов, <code>CLAUDE.md</code> и вывода команд.</li>
+<li><strong>Вы можете вмешаться в любой момент.</strong> <code>Esc</code> прерывает текущий шаг, после чего можно скорректировать направление. Это не провал — это нормальный способ работы.</li>
+</ol>
+<h3 id="_3">Что агент может делать</h3>
+<table>
+<thead>
+<tr>
+<th>Группа</th>
+<th>Инструменты</th>
+<th>Риск</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Чтение</td>
+<td>Read, Grep, Glob</td>
+<td>низкий</td>
+</tr>
+<tr>
+<td>Изменение файлов</td>
+<td>Edit, Write</td>
+<td>средний — откатывается через git и чекпоинты</td>
+</tr>
+<tr>
+<td>Shell</td>
+<td>Bash</td>
+<td>высокий — может что угодно, что можете вы</td>
+</tr>
+<tr>
+<td>Внешний мир</td>
+<td>WebFetch, MCP-серверы</td>
+<td>зависит от сервера</td>
+</tr>
+</tbody>
+</table>
+<p>Что из этого агент делает <strong>без спроса</strong>, определяет режим разрешений (permission mode). Переключение — <code>Shift+Tab</code> прямо в сессии:</p>
+<ul>
+<li><strong>Manual (default)</strong> — спрашивает перед правками и командами. Начинайте с него.</li>
+<li><strong>Accept edits</strong> — правит файлы без вопросов, команды всё ещё спрашивает.</li>
+<li><strong>Plan</strong> — только читает и предлагает план, ничего не меняет.</li>
+<li><strong>Auto</strong> — фоновый классификатор сам решает, что безопасно. Удобно, но только после того, как вы настроили ограничения (урок 08).</li>
+</ul>
+<h3 id="_4">Чекпоинты</h3>
+<p>Claude Code запоминает состояние файлов перед правками. Если агент ушёл не туда — откатите и код, и разговор к нужному сообщению (<code>/rewind</code> или двойной <code>Esc</code>). Чекпоинты <strong>не заменяют git</strong>: они локальны для сессии и не откатывают побочные эффекты shell-команд (миграции БД, удалённые файлы через <code>rm</code>).</p>
+<h2 id="_5">Установка</h2>
+<pre><code class="language-bash"># macOS / Linux / WSL
+curl -fsSL https://claude.ai/install.sh | bash
+
+# Windows PowerShell
+irm https://claude.ai/install.ps1 | iex
+
+# Homebrew (без автообновления)
+brew install --cask claude-code
+
+claude --version
+</code></pre>
+<p>Нативная установка обновляется сама в фоне. Войти можно через подписку Claude (Pro/Max/Team/Enterprise) или аккаунт Claude Console.</p>
+<p>Основные команды запуска:</p>
+<table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>claude</code></td>
+<td>интерактивная сессия в текущей папке</td>
+</tr>
+<tr>
+<td><code>claude "задача"</code></td>
+<td>сессия с первым сообщением</td>
+</tr>
+<tr>
+<td><code>claude -p "вопрос"</code></td>
+<td>один ответ без интерактива (урок 13)</td>
+</tr>
+<tr>
+<td><code>claude -c</code></td>
+<td>продолжить последнюю сессию в этой папке</td>
+</tr>
+<tr>
+<td><code>claude -r</code></td>
+<td>выбрать сессию для продолжения</td>
+</tr>
+</tbody>
+</table>
+<p>Внутри сессии: <code>/help</code>, <code>/clear</code> (очистить разговор), <code>/exit</code>. Введите <code>/</code>, чтобы увидеть все команды и skills.</p>
+<h2 id="_6">Практика</h2>
+<h3 id="1">Задание 1. Подготовить учебный проект</h3>
+<p>Выполните шаги из <a href="practice.html"><code>practice/README.md</code></a>: отдельный git-репозиторий, виртуальное окружение, зелёный <code>./scripts/check.sh</code>.</p>
+<h3 id="2">Задание 2. Посмотреть цикл изнутри</h3>
+<p>Запустите <code>claude</code> в корне <code>orders-service</code> в режиме Manual и попросите:</p>
+<pre><code>Объясни архитектуру этого сервиса: какие модули, как проходит запрос POST /orders
+от HTTP до базы. Ничего не меняй.
+</code></pre>
+<p>Пока агент работает, следите за тем, <strong>какие инструменты</strong> он вызывает и в каком порядке. Запишите в <code>notes/01.md</code>:</p>
+<ul>
+<li>какие файлы он прочитал, а какие пропустил;</li>
+<li>запускал ли он что-нибудь;</li>
+<li>есть ли в объяснении утверждения, которые не подтверждаются прочитанным кодом.</li>
+</ul>
+<h3 id="3">Задание 3. Прервать и направить</h3>
+<p>Попросите: «Добавь эндпоинт <code>DELETE /orders/{id}</code>». Как только агент начнёт планировать правку — нажмите <code>Esc</code> и уточните: «Сначала покажи план и какие тесты добавишь». Сравните, как изменилось поведение. Отклоните правку или откатите через <code>/rewind</code>.</p>
+<h3 id="4">Задание 4. Режимы</h3>
+<p>Повторите задание 3 в режиме Plan (<code>Shift+Tab</code> до Plan). Чем план отличается от того, что агент начал делать в Manual?</p>
+<h2 id="_7">Готово, когда</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="01-agent-loop-and-install.html:1"> <code>claude --version</code> работает, вы вошли в аккаунт.</label></li>
+<li class="task"><label><input type="checkbox" data-key="01-agent-loop-and-install.html:2"> <code>./scripts/check.sh</code> в <code>orders-service</code> зелёный.</label></li>
+<li class="task"><label><input type="checkbox" data-key="01-agent-loop-and-install.html:3"> В <code>notes/01.md</code> есть наблюдения за циклом: инструменты, порядок, неподтверждённые утверждения.</label></li>
+<li class="task"><label><input type="checkbox" data-key="01-agent-loop-and-install.html:4"> Вы хотя бы раз прервали агента и откатили его правку.</label></li>
+</ul>
+<h2 id="_8">Частые ошибки</h2>
+<ul>
+<li><strong>Сразу включить Auto «чтобы не кликать».</strong> Пока нет ограничений из урока 08, вы не знаете, что агент может сделать без вас.</li>
+<li><strong>Принимать объяснение за факт.</strong> Агент уверенно описывает код, который не читал. Проверяйте по списку прочитанных файлов.</li>
+</ul>
+<h2 id="_9">Ссылки</h2>
+<ul>
+<li><a href="https://code.claude.com/docs/en/how-claude-code-works" target="_blank" rel="noopener">How Claude Code works</a></li>
+<li><a href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener">Quickstart</a></li>
+<li><a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener">Permission modes</a></li>
+</ul>
+</article>
+<nav class="pager"><a class="prev" href="index.html">← О курсе</a><a class="next" href="02-daily-workflow.html">02. Ежедневный workflow: от исследования задачи до коммита →</a></nav>
+</main>
+</body>
+</html>

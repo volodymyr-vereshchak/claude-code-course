@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09. SDD-фреймворки: свой процесс, OpenSpec или Superpowers — Claude Code для разработчиков</title>
+<link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem("ccc:sidebar")==="hidden")document.documentElement.classList.add("sb-hidden")}catch(e){}</script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<input type="checkbox" id="menu-toggle">
+<label for="menu-toggle" class="menu-btn" title="Оглавление">☰</label>
+<button class="sb-toggle" type="button" title="Скрыть / показать панель"></button>
+<aside class="sidebar">
+  <a class="book-title" href="index.html">Claude Code для разработчиков</a>
+  <div class="book-sub">Делегируй код агенту — отвечай за прод</div>
+  <div class="progress"><div class="bar"><span></span></div><small></small></div>
+  <nav class="toc"><ul>
+<li><a href="index.html">О курсе<span class="done" data-page="index.html"></span></a></li>
+<li><a href="practice.html">Учебный проект<span class="done" data-page="practice.html"></span></a></li>
+<li><a href="reference.html">Эталонные решения<span class="done" data-page="reference.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 1. Базовый workflow</div><ul>
+<li><a href="01-agent-loop-and-install.html"><span class="num">01</span>Агентный цикл и установка<span class="done" data-page="01-agent-loop-and-install.html"></span></a></li>
+<li><a href="02-daily-workflow.html"><span class="num">02</span>Ежедневный workflow: от исследования задачи до коммита<span class="done" data-page="02-daily-workflow.html"></span></a></li>
+<li><a href="03-claude-md-and-agents-md.html"><span class="num">03</span>CLAUDE.md и AGENTS.md: иерархия инструкций и правила для частей проекта<span class="done" data-page="03-claude-md-and-agents-md.html"></span></a></li>
+<li><a href="04-memory-between-sessions.html"><span class="num">04</span>Память между сессиями<span class="done" data-page="04-memory-between-sessions.html"></span></a></li>
+<li><a href="05-context-engineering.html"><span class="num">05</span>Context engineering: что попадает в сессию, сжатие, субагенты<span class="done" data-page="05-context-engineering.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 2. Контур самопроверки</div><ul>
+<li><a href="06-verification-loop.html"><span class="num">06</span>Контур проверки: от типизации до мониторинга в проде<span class="done" data-page="06-verification-loop.html"></span></a></li>
+<li><a href="07-agentic-tdd.html"><span class="num">07</span>Агентный TDD: спецификация, перечень кейсов, мутанты и гарды<span class="done" data-page="07-agentic-tdd.html"></span></a></li>
+<li><a href="08-security.html"><span class="num">08</span>Безопасность: границы доступа, секреты, хуки-гарды, ненадёжный входной контент<span class="done" data-page="08-security.html"></span></a></li>
+<li><a href="09-sdd-frameworks.html" class="active"><span class="num">09</span>SDD-фреймворки: свой процесс, OpenSpec или Superpowers<span class="done" data-page="09-sdd-frameworks.html"></span></a></li>
+<li><a href="10-merge-decision.html"><span class="num">10</span>Решение о слиянии: ревью PR на доказательствах и проверка утверждений агента<span class="done" data-page="10-merge-decision.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 3. Команда, CI и прод</div><ul>
+<li><a href="11-team-tooling-and-plugins.html"><span class="num">11</span>Свой тулинг и plugin: выбор механизма, сборка, распространение в команде<span class="done" data-page="11-team-tooling-and-plugins.html"></span></a></li>
+<li><a href="12-parallel-worktrees.html"><span class="num">12</span>Параллелизм: worktrees для одновременной работы нескольких агентов<span class="done" data-page="12-parallel-worktrees.html"></span></a></li>
+<li><a href="13-headless-and-ci.html"><span class="num">13</span>Агент без человека: headless-режим, GitHub Actions, агент как ревьюер PR<span class="done" data-page="13-headless-and-ci.html"></span></a></li>
+<li><a href="14-agent-in-prod.html"><span class="num">14</span>Агент в проде: алерт → трейс → лог → код, read-only доступ к observability<span class="done" data-page="14-agent-in-prod.html"></span></a></li>
+<li><a href="15-incident-review.html"><span class="num">15</span>Разбор инцидента и «зелёный CI ≠ работает»: проверка утверждений агента в проде<span class="done" data-page="15-incident-review.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 4. Legacy-код</div><ul>
+<li><a href="16-exploring-codebase.html"><span class="num">16</span>Исследование кодовой базы с агентом<span class="done" data-page="16-exploring-codebase.html"></span></a></li>
+<li><a href="17-characterization-tests.html"><span class="num">17</span>Characterization-тесты как страховочная сеть<span class="done" data-page="17-characterization-tests.html"></span></a></li>
+<li><a href="18-refactor-small-steps.html"><span class="num">18</span>Рефакторинг и миграция малыми шагами<span class="done" data-page="18-refactor-small-steps.html"></span></a></li>
+</ul></nav>
+</aside>
+<main>
+<article data-page="09-sdd-frameworks.html">
+<h1 id="09-sdd-openspec-superpowers">09. SDD-фреймворки: свой процесс, OpenSpec или Superpowers</h1>
+<p><strong>Цель:</strong> выбрать, как в команде фиксировать «что строим» до того, как агент начнёт писать код, — и не утонуть в процессе.
+<strong>Время:</strong> ~2,5 ч</p>
+<h2 id="_1">Теория</h2>
+<h3 id="spec-driven-development">Что такое Spec-Driven Development</h3>
+<p>SDD — подход, в котором <strong>спецификация, а не промпт, является главным артефактом</strong>. Агенту дают не «сделай фичу», а документ, который описывает поведение, проверяемые критерии и план. Код выводится из спецификации, проверки привязаны к её пунктам.</p>
+<p>Зачем это при работе с агентом:</p>
+<ul>
+<li>промпт живёт одну сессию, спецификация — в git и переживает смену сессий и агентов;</li>
+<li>ревью спецификации дешевле ревью кода;</li>
+<li>проверки (тесты, <code>/verify</code>, ревью) ссылаются на пункты, а не на «как я понял задачу».</li>
+</ul>
+<p>В <code>orders-service</code> вы уже работаете в лёгком SDD: <code>SPEC.md</code> с пронумерованными пунктами, тесты <code>test_s3_…</code>, коммиты <code>fix(spec-S3)</code>.</p>
+<h3 id="_2">Три варианта</h3>
+<p><strong>1. Свой процесс</strong> — минимальный набор файлов и skills под вашу команду.</p>
+<pre><code>SPEC.md                       # текущее поведение, пронумерованные пункты
+changes/&lt;id&gt;/proposal.md      # что и зачем меняем, новые/изменённые пункты
+changes/&lt;id&gt;/tasks.md         # шаги с тестом на каждый
+.claude/skills/spec-check/    # сверка кода со SPEC
+</code></pre>
+<p>Плюс: ровно столько процесса, сколько нужно. Минус: всё поддерживаете сами.</p>
+<p><strong>2. OpenSpec</strong> — открытый фреймворк спецификаций для coding-агентов, работает с десятками инструментов. Ставится через npm (нужен Node.js), <code>openspec init</code> в проекте добавляет команды для агента. Структура: <code>openspec/specs/</code> — текущие спецификации, <code>openspec/changes/&lt;имя&gt;/</code> — изменение в работе (<code>proposal.md</code>, <code>specs/</code>, <code>design.md</code>, <code>tasks.md</code>), после завершения — архив с обновлением specs. Цикл в Claude Code: <code>/opsx:propose</code> → ревью → <code>/opsx:apply</code> → <code>/opsx:archive</code>.</p>
+<p>Плюс: готовая структура «дельт» к спецификации, независимость от конкретного агента. Минус: ещё один инструмент и формат.</p>
+<p><strong>3. Superpowers</strong> — библиотека skills для Claude Code (автор Jesse Vincent, <code>obra/superpowers</code>). Это не формат спецификаций, а <strong>набор процедур</strong>: brainstorming → writing-plans → executing-plans, test-driven-development, systematic-debugging, verification-before-completion, using-git-worktrees и другие. Skills подхватываются агентом автоматически по описанию.</p>
+<p>Плюс: сильные готовые процедуры (особенно TDD и проверка перед завершением). Минус: много неявного поведения — нужно понимать, какой skill сработал и почему. Устанавливайте из официального репозитория по его README и читайте skills до установки, как любой чужой код (урок 08).</p>
+<h3 id="_3">Как выбирать</h3>
+<table>
+<thead>
+<tr>
+<th>Ситуация</th>
+<th>Выбор</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Маленькая команда, один сервис, всё в Claude Code</td>
+<td>свой процесс</td>
+</tr>
+<tr>
+<td>Несколько агентов/IDE в команде, нужен общий формат изменений</td>
+<td>OpenSpec</td>
+</tr>
+<tr>
+<td>Нужны дисциплина TDD и планирования «из коробки», команда на Claude Code</td>
+<td>Superpowers</td>
+</tr>
+<tr>
+<td>Нужно и то и другое</td>
+<td>OpenSpec для артефактов + отдельные процедуры из Superpowers или свои skills</td>
+</tr>
+</tbody>
+</table>
+<p>Независимо от выбора проверьте три вещи: <strong>где источник правды</strong> о поведении, <strong>кто его меняет</strong> (агент не должен молча править спецификацию — хук из урока 08), <strong>как проверки ссылаются</strong> на пункты.</p>
+<h2 id="_4">Практика</h2>
+<p>Фича для всех вариантов: <strong>ограничение промокодов по сроку действия</strong> — у промокода есть <code>valid_until</code>; после этой даты он считается неизвестным (<code>422</code>), в ответе — причина <code>promo code expired</code>.</p>
+<h3 id="1">Задание 1. Свой процесс</h3>
+<ol>
+<li>Создайте <code>changes/001-promo-expiry/proposal.md</code>: новые пункты SPEC (P4, P5), что меняется в данных и API, вопросы.</li>
+<li>Попросите агента дополнить <code>tasks.md</code>: шаги, на каждый — тест.</li>
+<li>Сделайте skill <code>/spec-check</code>, который в отдельном контексте (<code>context: fork</code>, <code>agent: Explore</code>) сверяет код с пунктами SPEC и возвращает таблицу «пункт | код | тест | вердикт».</li>
+<li>Реализуйте фичу по задачам. После мерджа перенесите P4–P5 в <code>SPEC.md</code> (это делаете <strong>вы</strong>, хук запрещает агенту).</li>
+</ol>
+<h3 id="2-openspec-superpowers">Задание 2. OpenSpec или Superpowers</h3>
+<p>Выберите один фреймворк. В отдельной ветке реализуйте ту же фичу с его помощью. Зафиксируйте в <code>notes/09.md</code>:</p>
+<ul>
+<li>сколько файлов и шагов процесса получилось;</li>
+<li>где фреймворк поймал вопрос, который вы пропустили в задании 1;</li>
+<li>где процесс был избыточен для такой задачи.</li>
+</ul>
+<h3 id="3">Задание 3. Решение для команды</h3>
+<p>Одна страница <code>docs/adr-001-sdd.md</code>: какой подход выбираете для своей реальной команды и почему, в формате ADR (контекст, решение, последствия).</p>
+<h2 id="_5">Готово, когда</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="09-sdd-frameworks.html:1"> Фича реализована в своём процессе: proposal, tasks, тесты по пунктам, <code>/spec-check</code> без расхождений.</label></li>
+<li class="task"><label><input type="checkbox" data-key="09-sdd-frameworks.html:2"> Та же фича — с OpenSpec или Superpowers, сравнение в <code>notes/09.md</code>.</label></li>
+<li class="task"><label><input type="checkbox" data-key="09-sdd-frameworks.html:3"> ADR о выборе подхода.</label></li>
+</ul>
+<p>Сверка: <a href="https://github.com/volodymyr-vereshchak/claude-code-course/blob/main/reference/.claude/skills/spec-check/SKILL.md" target="_blank" rel="noopener"><code>spec-check/SKILL.md</code></a>.</p>
+<h2 id="_6">Частые ошибки</h2>
+<ul>
+<li><strong>Спецификация пересказывает код.</strong> Пишите поведение и критерии, а не реализацию.</li>
+<li><strong>Агент «синхронизирует» SPEC под код.</strong> Источник правды становится зеркалом багов.</li>
+<li><strong>Процесс ради процесса.</strong> Для правки опечатки proposal не нужен — договоритесь о пороге.</li>
+</ul>
+<h2 id="_7">Ссылки</h2>
+<ul>
+<li><a href="https://github.com/Fission-AI/openspec" target="_blank" rel="noopener">OpenSpec</a></li>
+<li><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">Superpowers</a></li>
+<li><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Skills: context fork, dynamic context</a></li>
+</ul>
+</article>
+<nav class="pager"><a class="prev" href="08-security.html">← 08. Безопасность: границы доступа, секреты, хуки-гарды, ненадёжный входной контент</a><a class="next" href="10-merge-decision.html">10. Решение о слиянии: ревью PR на доказательствах и проверка утверждений агента →</a></nav>
+</main>
+</body>
+</html>

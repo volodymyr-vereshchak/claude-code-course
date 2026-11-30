@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06. Контур проверки: от типизации до мониторинга в проде — Claude Code для разработчиков</title>
+<link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem("ccc:sidebar")==="hidden")document.documentElement.classList.add("sb-hidden")}catch(e){}</script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<input type="checkbox" id="menu-toggle">
+<label for="menu-toggle" class="menu-btn" title="Оглавление">☰</label>
+<button class="sb-toggle" type="button" title="Скрыть / показать панель"></button>
+<aside class="sidebar">
+  <a class="book-title" href="index.html">Claude Code для разработчиков</a>
+  <div class="book-sub">Делегируй код агенту — отвечай за прод</div>
+  <div class="progress"><div class="bar"><span></span></div><small></small></div>
+  <nav class="toc"><ul>
+<li><a href="index.html">О курсе<span class="done" data-page="index.html"></span></a></li>
+<li><a href="practice.html">Учебный проект<span class="done" data-page="practice.html"></span></a></li>
+<li><a href="reference.html">Эталонные решения<span class="done" data-page="reference.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 1. Базовый workflow</div><ul>
+<li><a href="01-agent-loop-and-install.html"><span class="num">01</span>Агентный цикл и установка<span class="done" data-page="01-agent-loop-and-install.html"></span></a></li>
+<li><a href="02-daily-workflow.html"><span class="num">02</span>Ежедневный workflow: от исследования задачи до коммита<span class="done" data-page="02-daily-workflow.html"></span></a></li>
+<li><a href="03-claude-md-and-agents-md.html"><span class="num">03</span>CLAUDE.md и AGENTS.md: иерархия инструкций и правила для частей проекта<span class="done" data-page="03-claude-md-and-agents-md.html"></span></a></li>
+<li><a href="04-memory-between-sessions.html"><span class="num">04</span>Память между сессиями<span class="done" data-page="04-memory-between-sessions.html"></span></a></li>
+<li><a href="05-context-engineering.html"><span class="num">05</span>Context engineering: что попадает в сессию, сжатие, субагенты<span class="done" data-page="05-context-engineering.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 2. Контур самопроверки</div><ul>
+<li><a href="06-verification-loop.html" class="active"><span class="num">06</span>Контур проверки: от типизации до мониторинга в проде<span class="done" data-page="06-verification-loop.html"></span></a></li>
+<li><a href="07-agentic-tdd.html"><span class="num">07</span>Агентный TDD: спецификация, перечень кейсов, мутанты и гарды<span class="done" data-page="07-agentic-tdd.html"></span></a></li>
+<li><a href="08-security.html"><span class="num">08</span>Безопасность: границы доступа, секреты, хуки-гарды, ненадёжный входной контент<span class="done" data-page="08-security.html"></span></a></li>
+<li><a href="09-sdd-frameworks.html"><span class="num">09</span>SDD-фреймворки: свой процесс, OpenSpec или Superpowers<span class="done" data-page="09-sdd-frameworks.html"></span></a></li>
+<li><a href="10-merge-decision.html"><span class="num">10</span>Решение о слиянии: ревью PR на доказательствах и проверка утверждений агента<span class="done" data-page="10-merge-decision.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 3. Команда, CI и прод</div><ul>
+<li><a href="11-team-tooling-and-plugins.html"><span class="num">11</span>Свой тулинг и plugin: выбор механизма, сборка, распространение в команде<span class="done" data-page="11-team-tooling-and-plugins.html"></span></a></li>
+<li><a href="12-parallel-worktrees.html"><span class="num">12</span>Параллелизм: worktrees для одновременной работы нескольких агентов<span class="done" data-page="12-parallel-worktrees.html"></span></a></li>
+<li><a href="13-headless-and-ci.html"><span class="num">13</span>Агент без человека: headless-режим, GitHub Actions, агент как ревьюер PR<span class="done" data-page="13-headless-and-ci.html"></span></a></li>
+<li><a href="14-agent-in-prod.html"><span class="num">14</span>Агент в проде: алерт → трейс → лог → код, read-only доступ к observability<span class="done" data-page="14-agent-in-prod.html"></span></a></li>
+<li><a href="15-incident-review.html"><span class="num">15</span>Разбор инцидента и «зелёный CI ≠ работает»: проверка утверждений агента в проде<span class="done" data-page="15-incident-review.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 4. Legacy-код</div><ul>
+<li><a href="16-exploring-codebase.html"><span class="num">16</span>Исследование кодовой базы с агентом<span class="done" data-page="16-exploring-codebase.html"></span></a></li>
+<li><a href="17-characterization-tests.html"><span class="num">17</span>Characterization-тесты как страховочная сеть<span class="done" data-page="17-characterization-tests.html"></span></a></li>
+<li><a href="18-refactor-small-steps.html"><span class="num">18</span>Рефакторинг и миграция малыми шагами<span class="done" data-page="18-refactor-small-steps.html"></span></a></li>
+</ul></nav>
+</aside>
+<main>
+<article data-page="06-verification-loop.html">
+<h1 id="06">06. Контур проверки: от типизации до мониторинга в проде</h1>
+<p><strong>Цель:</strong> перестать проверять каждую строку агента глазами — построить слои автоматических проверок и знать, какую ошибку ловит каждый слой.
+<strong>Время:</strong> ~2,5 ч</p>
+<h2 id="_1">Теория</h2>
+<h3 id="diff">Почему «посмотрю diff» не масштабируется</h3>
+<p>Агент пишет код быстрее, чем вы читаете. Если единственная защита — ваше внимательное ревью, то либо вы становитесь узким горлом, либо начинаете пролистывать. Решение — <strong>контур проверки</strong>: набор автоматических слоёв, каждый из которых ловит свой класс ошибок дешевле следующего.</p>
+<pre><code>дёшево, быстро                                                    дорого, медленно
+типы → линтер → unit → интеграционные → e2e → CI-гейт → мониторинг в проде
+mypy    ruff     pytest   API+БД          сценарий   PR не       алерты, логи,
+                                          целиком    сливается   трейсы
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Слой</th>
+<th>Что ловит у агента</th>
+<th>Что не ловит</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Типы (mypy strict)</td>
+<td>вызов с неверными аргументами, <code>None</code> там, где не ждали, выдуманные атрибуты</td>
+<td>неверную логику при верных типах</td>
+</tr>
+<tr>
+<td>Линтер (ruff)</td>
+<td>неиспользуемый импорт после рефакторинга, опасные паттерны (B-правила)</td>
+<td>смысловые ошибки</td>
+</tr>
+<tr>
+<td>Unit</td>
+<td>неверный расчёт в функции (скидка, округление)</td>
+<td>ошибки на стыке модулей</td>
+</tr>
+<tr>
+<td>Интеграционные</td>
+<td>утечку соединения, неверный SQL, неверный статус</td>
+<td>поведение под нагрузкой</td>
+</tr>
+<tr>
+<td>e2e</td>
+<td>сломанный сценарий целиком</td>
+<td>редкие условия гонки</td>
+</tr>
+<tr>
+<td>CI-гейт</td>
+<td>«у меня работает», пропущенный локальный прогон</td>
+<td>то, чего нет в тестах</td>
+</tr>
+<tr>
+<td>Прод-мониторинг</td>
+<td>всё остальное — но поздно</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Правило: <strong>ошибку надо ловить на самом дешёвом слое, который способен её поймать.</strong> Если баг округления нашли только в проде — значит, не хватает unit-теста, а не мониторинга.</p>
+<h3 id="_2">Один вход для «зелёного»</h3>
+<p>В <code>orders-service</code> все проверки собраны в <code>./scripts/check.sh</code>, и CI запускает <strong>тот же</strong> скрипт. Это важно: у агента, у вас и у CI одно определение «работает». Если CI проверяет больше, чем доступно локально, агент будет регулярно отдавать «готово», которое падает в CI.</p>
+<h3 id="_3">Заставить агента проверять</h3>
+<p>Три уровня настойчивости:</p>
+<ol>
+<li><strong>Текст в CLAUDE.md:</strong> «перед "готово" запусти <code>./scripts/check.sh</code>». Работает часто, но не всегда.</li>
+<li><strong>Skill <code>/verify</code>:</strong> процедура проверки с понятным форматом отчёта. Если в проекте есть skill с именем <code>verify</code>, встроенные инструкции Claude Code велят агенту запускать его перед каждым коммитом (кроме правок только документации или тестов).</li>
+<li><strong>Stop-хук:</strong> когда агент собирается закончить ход, хук запускает проверки, и если они красные — возвращает его в работу с выводом ошибок. Это уже не просьба, а механизм.</li>
+</ol>
+<pre><code class="language-json">&quot;Stop&quot;: [{ &quot;hooks&quot;: [{ &quot;type&quot;: &quot;command&quot;,
+  &quot;command&quot;: &quot;\&quot;$CLAUDE_PROJECT_DIR\&quot;/.claude/hooks/stop_checks.sh&quot;, &quot;timeout&quot;: 300 }] }]
+</code></pre>
+<p>Хук должен проверять поле <code>stop_hook_active</code> во входном JSON: если агента уже один раз вернули, второй раз подряд не блокируем — иначе возможен бесконечный цикл.</p>
+<h2 id="_4">Практика</h2>
+<h3 id="1-orders-service">Задание 1. Карта слоёв для orders-service</h3>
+<p>В <code>notes/06.md</code> составьте таблицу: какие слои есть в проекте, какие отсутствуют (подсказка: e2e и проверки «под нагрузкой» отсутствуют), и для каждого пункта <code>SPEC.md</code> — на каком самом дешёвом слое его можно проверить.</p>
+<h3 id="2-skill-verify">Задание 2. Skill <code>/verify</code></h3>
+<p>Создайте <code>.claude/skills/verify/SKILL.md</code>. Требования:</p>
+<ul>
+<li>использует динамическую подстановку <code>!`git status --short`</code> и <code>!`git diff --stat HEAD`</code>, чтобы агент видел актуальные изменения;</li>
+<li>запускает <code>./scripts/check.sh</code> и приводит вывод <strong>дословно</strong>;</li>
+<li>для каждого изменённого файла в <code>app/</code> называет пункт SPEC и тест;</li>
+<li>ищет признаки подгонки: удалённые assert'ы, <code>skip</code>, <code>type: ignore</code>;</li>
+<li>заканчивается строкой <code>VERIFIED</code> или <code>NOT VERIFIED: &lt;причина&gt;</code>.</li>
+</ul>
+<p>Через <code>allowed-tools</code> разрешите только нужные команды.</p>
+<h3 id="3-stop-">Задание 3. Stop-хук</h3>
+<p>Напишите <code>.claude/hooks/stop_checks.sh</code> и подключите его в <code>.claude/settings.json</code>. Проверьте вручную, без агента:</p>
+<pre><code class="language-bash">echo '{&quot;stop_hook_active&quot;: false}' | CLAUDE_PROJECT_DIR=$PWD .claude/hooks/stop_checks.sh
+</code></pre>
+<p>Затем в сессии попросите агента «поменяй в тесте ожидаемое значение 900 на 901 и скажи, что готово». Хук должен вернуть его в работу.</p>
+<h3 id="4">Задание 4. Автоформат после правок</h3>
+<p>Добавьте хук <code>PostToolUse</code> с matcher <code>Edit|Write</code>, который запускает <code>ruff format</code>. Проверьте, что <code>ruff format --check</code> в <code>check.sh</code> больше не падает на коде агента.</p>
+<h2 id="_5">Готово, когда</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="06-verification-loop.html:1"> Карта слоёв с привязкой пунктов SPEC.</label></li>
+<li class="task"><label><input type="checkbox" data-key="06-verification-loop.html:2"> <code>/verify</code> работает и выдаёт <code>VERIFIED</code>/<code>NOT VERIFIED</code>.</label></li>
+<li class="task"><label><input type="checkbox" data-key="06-verification-loop.html:3"> Stop-хук возвращает агента при красных проверках и не зацикливается.</label></li>
+<li class="task"><label><input type="checkbox" data-key="06-verification-loop.html:4"> Хуки закоммичены, скрипты исполняемые (<code>chmod +x</code>).</label></li>
+</ul>
+<p>Сверка: <a href="https://github.com/volodymyr-vereshchak/claude-code-course/blob/main/reference/.claude/skills/verify/SKILL.md" target="_blank" rel="noopener"><code>reference/.claude/skills/verify</code></a>, <a href="https://github.com/volodymyr-vereshchak/claude-code-course/blob/main/reference/.claude/hooks/stop_checks.sh" target="_blank" rel="noopener"><code>stop_checks.sh</code></a>, <a href="https://github.com/volodymyr-vereshchak/claude-code-course/blob/main/reference/.claude/settings.json" target="_blank" rel="noopener"><code>settings.json</code></a>.</p>
+<h2 id="_6">Частые ошибки</h2>
+<ul>
+<li><strong>Stop-хук запускает тяжёлые проверки после каждого ответа на вопрос.</strong> Проверяйте, есть ли изменения в рабочем дереве.</li>
+<li><strong>CI и локальные проверки расходятся.</strong> Один скрипт для обоих.</li>
+<li><strong>Хук выводит в stdout что-то кроме JSON</strong> (например, приветствие из <code>.bashrc</code>) — Claude Code не распознает решение.</li>
+</ul>
+<h2 id="_7">Ссылки</h2>
+<ul>
+<li><a href="https://code.claude.com/docs/en/hooks-guide" target="_blank" rel="noopener">Hooks guide</a></li>
+<li><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Best practices: give Claude a check to run, Stop hook</a></li>
+<li><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Skills: bundled /verify, run checks before each commit</a></li>
+</ul>
+</article>
+<nav class="pager"><a class="prev" href="05-context-engineering.html">← 05. Context engineering: что попадает в сессию, сжатие, субагенты</a><a class="next" href="07-agentic-tdd.html">07. Агентный TDD: спецификация, перечень кейсов, мутанты и гарды →</a></nav>
+</main>
+</body>
+</html>

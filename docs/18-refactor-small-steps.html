@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18. Рефакторинг и миграция малыми шагами — Claude Code для разработчиков</title>
+<link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem("ccc:sidebar")==="hidden")document.documentElement.classList.add("sb-hidden")}catch(e){}</script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<input type="checkbox" id="menu-toggle">
+<label for="menu-toggle" class="menu-btn" title="Оглавление">☰</label>
+<button class="sb-toggle" type="button" title="Скрыть / показать панель"></button>
+<aside class="sidebar">
+  <a class="book-title" href="index.html">Claude Code для разработчиков</a>
+  <div class="book-sub">Делегируй код агенту — отвечай за прод</div>
+  <div class="progress"><div class="bar"><span></span></div><small></small></div>
+  <nav class="toc"><ul>
+<li><a href="index.html">О курсе<span class="done" data-page="index.html"></span></a></li>
+<li><a href="practice.html">Учебный проект<span class="done" data-page="practice.html"></span></a></li>
+<li><a href="reference.html">Эталонные решения<span class="done" data-page="reference.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 1. Базовый workflow</div><ul>
+<li><a href="01-agent-loop-and-install.html"><span class="num">01</span>Агентный цикл и установка<span class="done" data-page="01-agent-loop-and-install.html"></span></a></li>
+<li><a href="02-daily-workflow.html"><span class="num">02</span>Ежедневный workflow: от исследования задачи до коммита<span class="done" data-page="02-daily-workflow.html"></span></a></li>
+<li><a href="03-claude-md-and-agents-md.html"><span class="num">03</span>CLAUDE.md и AGENTS.md: иерархия инструкций и правила для частей проекта<span class="done" data-page="03-claude-md-and-agents-md.html"></span></a></li>
+<li><a href="04-memory-between-sessions.html"><span class="num">04</span>Память между сессиями<span class="done" data-page="04-memory-between-sessions.html"></span></a></li>
+<li><a href="05-context-engineering.html"><span class="num">05</span>Context engineering: что попадает в сессию, сжатие, субагенты<span class="done" data-page="05-context-engineering.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 2. Контур самопроверки</div><ul>
+<li><a href="06-verification-loop.html"><span class="num">06</span>Контур проверки: от типизации до мониторинга в проде<span class="done" data-page="06-verification-loop.html"></span></a></li>
+<li><a href="07-agentic-tdd.html"><span class="num">07</span>Агентный TDD: спецификация, перечень кейсов, мутанты и гарды<span class="done" data-page="07-agentic-tdd.html"></span></a></li>
+<li><a href="08-security.html"><span class="num">08</span>Безопасность: границы доступа, секреты, хуки-гарды, ненадёжный входной контент<span class="done" data-page="08-security.html"></span></a></li>
+<li><a href="09-sdd-frameworks.html"><span class="num">09</span>SDD-фреймворки: свой процесс, OpenSpec или Superpowers<span class="done" data-page="09-sdd-frameworks.html"></span></a></li>
+<li><a href="10-merge-decision.html"><span class="num">10</span>Решение о слиянии: ревью PR на доказательствах и проверка утверждений агента<span class="done" data-page="10-merge-decision.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 3. Команда, CI и прод</div><ul>
+<li><a href="11-team-tooling-and-plugins.html"><span class="num">11</span>Свой тулинг и plugin: выбор механизма, сборка, распространение в команде<span class="done" data-page="11-team-tooling-and-plugins.html"></span></a></li>
+<li><a href="12-parallel-worktrees.html"><span class="num">12</span>Параллелизм: worktrees для одновременной работы нескольких агентов<span class="done" data-page="12-parallel-worktrees.html"></span></a></li>
+<li><a href="13-headless-and-ci.html"><span class="num">13</span>Агент без человека: headless-режим, GitHub Actions, агент как ревьюер PR<span class="done" data-page="13-headless-and-ci.html"></span></a></li>
+<li><a href="14-agent-in-prod.html"><span class="num">14</span>Агент в проде: алерт → трейс → лог → код, read-only доступ к observability<span class="done" data-page="14-agent-in-prod.html"></span></a></li>
+<li><a href="15-incident-review.html"><span class="num">15</span>Разбор инцидента и «зелёный CI ≠ работает»: проверка утверждений агента в проде<span class="done" data-page="15-incident-review.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 4. Legacy-код</div><ul>
+<li><a href="16-exploring-codebase.html"><span class="num">16</span>Исследование кодовой базы с агентом<span class="done" data-page="16-exploring-codebase.html"></span></a></li>
+<li><a href="17-characterization-tests.html"><span class="num">17</span>Characterization-тесты как страховочная сеть<span class="done" data-page="17-characterization-tests.html"></span></a></li>
+<li><a href="18-refactor-small-steps.html" class="active"><span class="num">18</span>Рефакторинг и миграция малыми шагами<span class="done" data-page="18-refactor-small-steps.html"></span></a></li>
+</ul></nav>
+</aside>
+<main>
+<article data-page="18-refactor-small-steps.html">
+<h1 id="18">18. Рефакторинг и миграция малыми шагами</h1>
+<p><strong>Цель:</strong> провести агента через рефакторинг legacy-модуля так, чтобы каждый шаг был маленьким, проверенным и обратимым — и чтобы изменения поведения происходили только осознанно.
+<strong>Время:</strong> ~3 ч</p>
+<h2 id="_1">Теория</h2>
+<h3 id="_2">Два типа изменений никогда не смешиваются</h3>
+<table>
+<thead>
+<tr>
+<th>Рефакторинг</th>
+<th>Изменение поведения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>поведение то же, структура другая</td>
+<td>поведение другое</td>
+</tr>
+<tr>
+<td>characterization-тесты <strong>не меняются</strong> и зелёные</td>
+<td>соответствующий тест <strong>меняется осознанно</strong>, со ссылкой на решение</td>
+</tr>
+<tr>
+<td>коммит <code>refactor:</code></td>
+<td>коммит <code>fix:</code>/<code>feat:</code> с номером вопроса/решения</td>
+</tr>
+</tbody>
+</table>
+<p>Если в одном коммите и то и другое — ревьюер не может понять, какое изменение теста законно. Агенты особенно склонны смешивать: «заодно поправил округление».</p>
+<h3 id="_3">Малые шаги</h3>
+<p>Каждый шаг:</p>
+<ol>
+<li>одно преобразование (переименование, извлечение функции, замена глобального состояния параметром, замена <code>float</code> на <code>int</code> в копейках);</li>
+<li>все тесты зелёные;</li>
+<li>коммит.</li>
+</ol>
+<p>Ориентир: шаг, diff которого вы прочитаете за минуту. Если агент предлагает «переписать модуль целиком» — откажитесь, даже если тесты пройдут: при провале непонятно, на каком шаге сломалось.</p>
+<p>План шагов — до кода, в Plan mode. Вы проверяете <strong>порядок</strong>: сначала швы и устранение глобального состояния, потом извлечения, потом смена типов.</p>
+<h3 id="strangler">Strangler: миграция без большого переключения</h3>
+<p>Чтобы перевести вызывающий код на новую реализацию:</p>
+<ol>
+<li>новая реализация рядом со старой (<code>billing_v2.py</code>, <code>int</code> в копейках, без глобального состояния);</li>
+<li><strong>сравнение в тестах:</strong> одинаковые входы → старая и новая дают одинаковый результат (с учётом осознанных отличий);</li>
+<li>переключение вызывающих по одному;</li>
+<li>удаление старого кода, когда вызывающих не осталось.</li>
+</ol>
+<p>Параллельный прогон старой и новой реализации на одних входах — тот же golden master, только сравнение «старое против нового».</p>
+<h3 id="_4">Роль агента</h3>
+<p>Агент отлично делает механические шаги и пишет сравнительные тесты. Ваша роль — порядок шагов, решения по QUIRK'ам и ревью каждого коммита. Stop-хук и <code>/verify</code> из модуля 2 здесь работают на вас: агент не может закончить шаг с красными тестами.</p>
+<h2 id="_5">Практика</h2>
+<h3 id="1">Задание 1. План рефакторинга</h3>
+<p>Plan mode. Цель: <code>legacy/billing.py</code> без глобального состояния, без <code>float</code> в деньгах, с понятными именами, функции не длиннее ~25 строк. Попросите план из шагов (каждый — отдельный коммит). Проверьте порядок, сократите шаги, которые смешивают рефакторинг и изменение поведения.</p>
+<h3 id="2">Задание 2. Рефакторинг</h3>
+<p>Выполните план. Правила:</p>
+<ul>
+<li>characterization-тесты не меняются (хук или <code>/verify</code> проверяет, что <code>tests/legacy/</code> не в diff);</li>
+<li>каждый шаг — коммит <code>refactor(billing): …</code>;</li>
+<li>после каждого шага <code>/verify</code>.</li>
+</ul>
+<p>Если тест стал красным — откат шага (<code>/rewind</code> или <code>git checkout</code>), а не «правка теста».</p>
+<h3 id="3">Задание 3. Осознанные изменения поведения</h3>
+<p>По ответам на вопросы из урока 16 (договоритесь с собой как с «бухгалтерией»): например, скидка лояльности теперь уменьшает базу НДС, деньги считаются в копейках с half-up. Для каждого решения:</p>
+<ol>
+<li>запись в <code>docs/decisions/billing-NNN.md</code>;</li>
+<li>изменение соответствующего characterization-теста со ссылкой на решение;</li>
+<li>изменение кода;</li>
+<li>отдельный коммит <code>fix(billing): … (decision NNN)</code>.</li>
+</ol>
+<h3 id="4-strangler">Задание 4. Strangler</h3>
+<p>Сделайте <code>app/billing.py</code> — новую реализацию для <code>orders-service</code> (в копейках, без глобального состояния), сравнительные тесты «старое vs новое» на таблице входов из урока 17, эндпоинт <code>GET /orders/{id}/invoice</code> на новой реализации. <code>legacy/billing.py</code> удалите последним коммитом.</p>
+<h3 id="_6">Итоговое задание курса</h3>
+<p>Один PR (или серия) в <code>orders-service</code>, где видно всё:</p>
+<ul>
+<li><strong>Модуль 1:</strong> CLAUDE.md/AGENTS.md/rules, проверенные экспериментом.</li>
+<li><strong>Модуль 2:</strong> контур проверки (<code>check.sh</code>, <code>/verify</code>, Stop-хук, гарды), все пункты SPEC закрыты через красный → зелёный, мутанты.</li>
+<li><strong>Модуль 3:</strong> plugin команды, CI с ревьюером и smoke, INC-412 с постмортемом.</li>
+<li><strong>Модуль 4:</strong> billing отрефакторен малыми шагами, решения задокументированы, legacy удалён.</li>
+</ul>
+<p>В описании — ваш workflow одной схемой: от тикета до PR, где в каждой точке указано, <strong>кто проверяет</strong> (тип, линтер, тест, хук, ревьюер, вы) и <strong>чем</strong>.</p>
+<h2 id="_7">Готово, когда</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="18-refactor-small-steps.html:1"> История коммитов читается как последовательность маленьких шагов; <code>refactor:</code> не меняют тесты.</label></li>
+<li class="task"><label><input type="checkbox" data-key="18-refactor-small-steps.html:2"> Каждое изменение поведения — отдельный коммит со ссылкой на решение.</label></li>
+<li class="task"><label><input type="checkbox" data-key="18-refactor-small-steps.html:3"> Новая реализация проверена сравнением со старой; старый модуль удалён.</label></li>
+</ul>
+<h2 id="_8">Частые ошибки</h2>
+<ul>
+<li><strong>«Перепиши целиком, тесты же есть».</strong> При провале непонятно, где сломалось.</li>
+<li><strong>Правка characterization-теста в <code>refactor:</code>-коммите.</strong> Сеть перестаёт быть сетью.</li>
+<li><strong>Удалить старую реализацию до переключения всех вызывающих.</strong></li>
+</ul>
+<h2 id="_9">Ссылки</h2>
+<ul>
+<li><a href="https://code.claude.com/docs/en/common-workflows" target="_blank" rel="noopener">Common workflows: refactor code</a></li>
+<li><a href="https://code.claude.com/docs/en/checkpointing" target="_blank" rel="noopener">Checkpointing / rewind</a></li>
+</ul>
+</article>
+<nav class="pager"><a class="prev" href="17-characterization-tests.html">← 17. Characterization-тесты как страховочная сеть</a><a class="next" href="practice.html">Учебный проект →</a></nav>
+</main>
+</body>
+</html>

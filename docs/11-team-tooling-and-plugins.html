@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11. Свой тулинг и plugin: выбор механизма, сборка, распространение в команде — Claude Code для разработчиков</title>
+<link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem("ccc:sidebar")==="hidden")document.documentElement.classList.add("sb-hidden")}catch(e){}</script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<input type="checkbox" id="menu-toggle">
+<label for="menu-toggle" class="menu-btn" title="Оглавление">☰</label>
+<button class="sb-toggle" type="button" title="Скрыть / показать панель"></button>
+<aside class="sidebar">
+  <a class="book-title" href="index.html">Claude Code для разработчиков</a>
+  <div class="book-sub">Делегируй код агенту — отвечай за прод</div>
+  <div class="progress"><div class="bar"><span></span></div><small></small></div>
+  <nav class="toc"><ul>
+<li><a href="index.html">О курсе<span class="done" data-page="index.html"></span></a></li>
+<li><a href="practice.html">Учебный проект<span class="done" data-page="practice.html"></span></a></li>
+<li><a href="reference.html">Эталонные решения<span class="done" data-page="reference.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 1. Базовый workflow</div><ul>
+<li><a href="01-agent-loop-and-install.html"><span class="num">01</span>Агентный цикл и установка<span class="done" data-page="01-agent-loop-and-install.html"></span></a></li>
+<li><a href="02-daily-workflow.html"><span class="num">02</span>Ежедневный workflow: от исследования задачи до коммита<span class="done" data-page="02-daily-workflow.html"></span></a></li>
+<li><a href="03-claude-md-and-agents-md.html"><span class="num">03</span>CLAUDE.md и AGENTS.md: иерархия инструкций и правила для частей проекта<span class="done" data-page="03-claude-md-and-agents-md.html"></span></a></li>
+<li><a href="04-memory-between-sessions.html"><span class="num">04</span>Память между сессиями<span class="done" data-page="04-memory-between-sessions.html"></span></a></li>
+<li><a href="05-context-engineering.html"><span class="num">05</span>Context engineering: что попадает в сессию, сжатие, субагенты<span class="done" data-page="05-context-engineering.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 2. Контур самопроверки</div><ul>
+<li><a href="06-verification-loop.html"><span class="num">06</span>Контур проверки: от типизации до мониторинга в проде<span class="done" data-page="06-verification-loop.html"></span></a></li>
+<li><a href="07-agentic-tdd.html"><span class="num">07</span>Агентный TDD: спецификация, перечень кейсов, мутанты и гарды<span class="done" data-page="07-agentic-tdd.html"></span></a></li>
+<li><a href="08-security.html"><span class="num">08</span>Безопасность: границы доступа, секреты, хуки-гарды, ненадёжный входной контент<span class="done" data-page="08-security.html"></span></a></li>
+<li><a href="09-sdd-frameworks.html"><span class="num">09</span>SDD-фреймворки: свой процесс, OpenSpec или Superpowers<span class="done" data-page="09-sdd-frameworks.html"></span></a></li>
+<li><a href="10-merge-decision.html"><span class="num">10</span>Решение о слиянии: ревью PR на доказательствах и проверка утверждений агента<span class="done" data-page="10-merge-decision.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 3. Команда, CI и прод</div><ul>
+<li><a href="11-team-tooling-and-plugins.html" class="active"><span class="num">11</span>Свой тулинг и plugin: выбор механизма, сборка, распространение в команде<span class="done" data-page="11-team-tooling-and-plugins.html"></span></a></li>
+<li><a href="12-parallel-worktrees.html"><span class="num">12</span>Параллелизм: worktrees для одновременной работы нескольких агентов<span class="done" data-page="12-parallel-worktrees.html"></span></a></li>
+<li><a href="13-headless-and-ci.html"><span class="num">13</span>Агент без человека: headless-режим, GitHub Actions, агент как ревьюер PR<span class="done" data-page="13-headless-and-ci.html"></span></a></li>
+<li><a href="14-agent-in-prod.html"><span class="num">14</span>Агент в проде: алерт → трейс → лог → код, read-only доступ к observability<span class="done" data-page="14-agent-in-prod.html"></span></a></li>
+<li><a href="15-incident-review.html"><span class="num">15</span>Разбор инцидента и «зелёный CI ≠ работает»: проверка утверждений агента в проде<span class="done" data-page="15-incident-review.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 4. Legacy-код</div><ul>
+<li><a href="16-exploring-codebase.html"><span class="num">16</span>Исследование кодовой базы с агентом<span class="done" data-page="16-exploring-codebase.html"></span></a></li>
+<li><a href="17-characterization-tests.html"><span class="num">17</span>Characterization-тесты как страховочная сеть<span class="done" data-page="17-characterization-tests.html"></span></a></li>
+<li><a href="18-refactor-small-steps.html"><span class="num">18</span>Рефакторинг и миграция малыми шагами<span class="done" data-page="18-refactor-small-steps.html"></span></a></li>
+</ul></nav>
+</aside>
+<main>
+<article data-page="11-team-tooling-and-plugins.html">
+<h1 id="11-plugin">11. Свой тулинг и plugin: выбор механизма, сборка, распространение в команде</h1>
+<p><strong>Цель:</strong> знать, какой механизм Claude Code выбрать под задачу, и упаковать удачные наработки так, чтобы ими пользовалась вся команда.
+<strong>Время:</strong> ~2,5 ч</p>
+<h2 id="_1">Теория</h2>
+<h3 id="_2">Карта механизмов</h3>
+<table>
+<thead>
+<tr>
+<th>Механизм</th>
+<th>Что это</th>
+<th>Когда загружается</th>
+<th>Детерминирован?</th>
+<th>Для чего</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CLAUDE.md</code> / rules</td>
+<td>факты и правила</td>
+<td>всегда / по путям</td>
+<td>нет (просьба)</td>
+<td>то, что агент не выведет из кода</td>
+</tr>
+<tr>
+<td>Skill</td>
+<td>процедура или справка в <code>SKILL.md</code></td>
+<td>описание — всегда, тело — при вызове</td>
+<td>нет</td>
+<td>повторяемые процедуры: verify, релиз, разбор PR</td>
+</tr>
+<tr>
+<td>Субагент</td>
+<td>отдельный агент с промптом и инструментами</td>
+<td>при делегировании</td>
+<td>нет</td>
+<td>изоляция контекста, ограничение прав, роль</td>
+</tr>
+<tr>
+<td>Хук</td>
+<td>shell/HTTP/LLM-обработчик события</td>
+<td>на событие</td>
+<td><strong>да</strong> (command)</td>
+<td>то, что должно случаться всегда: формат, гарды, проверки</td>
+</tr>
+<tr>
+<td>MCP-сервер</td>
+<td>внешние инструменты и данные</td>
+<td>описания инструментов — сразу</td>
+<td>—</td>
+<td>доступ к GitHub, БД, логам, трекеру</td>
+</tr>
+<tr>
+<td>Plugin</td>
+<td>упаковка всего вышеперечисленного</td>
+<td>когда включён</td>
+<td>—</td>
+<td>распространение в команде, версии</td>
+</tr>
+</tbody>
+</table>
+<p>Вопросы для выбора:</p>
+<ol>
+<li><strong>Должно ли это происходить всегда, без исключений?</strong> → хук.</li>
+<li><strong>Это процедура из нескольких шагов, которую вы повторяете?</strong> → skill.</li>
+<li><strong>Нужен отдельный контекст или урезанные права?</strong> → субагент.</li>
+<li><strong>Нужны данные или действия во внешней системе?</strong> → MCP.</li>
+<li><strong>Это факт о проекте в одну-две строки?</strong> → CLAUDE.md.</li>
+</ol>
+<h3 id="skills">Skills подробнее</h3>
+<p><code>.claude/skills/&lt;имя&gt;/SKILL.md</code>, вызов — <code>/&lt;имя&gt;</code> или автоматически по <code>description</code>. Ключевые поля frontmatter:</p>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Зачем</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>description</code></td>
+<td>по нему агент решает, когда применить skill; главное — в начале</td>
+</tr>
+<tr>
+<td><code>disable-model-invocation: true</code></td>
+<td>только ручной вызов (деплой, коммит — всё с побочными эффектами)</td>
+</tr>
+<tr>
+<td><code>allowed-tools</code></td>
+<td>инструменты без запроса разрешения на время вызова</td>
+</tr>
+<tr>
+<td><code>context: fork</code> + <code>agent</code></td>
+<td>выполнить в отдельном субагенте</td>
+</tr>
+<tr>
+<td><code>argument-hint</code>, <code>$ARGUMENTS</code>, <code>$0</code></td>
+<td>параметры</td>
+</tr>
+</tbody>
+</table>
+<p>Внутри тела: <code>!`команда`</code> подставляет вывод команды <strong>до</strong> того, как агент прочитает skill; <code>${CLAUDE_SKILL_DIR}</code> — путь к папке skill'а для вспомогательных скриптов. Держите <code>SKILL.md</code> коротким, детали — в соседних файлах, на которые он ссылается.</p>
+<p>Старые <code>.claude/commands/*.md</code> продолжают работать и эквивалентны skills.</p>
+<h3 id="plugin">Plugin</h3>
+<p>Plugin — папка с манифестом и компонентами:</p>
+<pre><code>orders-toolkit/
+├── .claude-plugin/plugin.json   # только манифест!
+├── skills/verify/SKILL.md
+├── agents/code-reviewer.md
+└── hooks/hooks.json             # тот же формат, что &quot;hooks&quot; в settings.json
+</code></pre>
+<pre><code class="language-json">{ &quot;name&quot;: &quot;orders-toolkit&quot;, &quot;description&quot;: &quot;...&quot;, &quot;version&quot;: &quot;1.0.0&quot;, &quot;author&quot;: { &quot;name&quot;: &quot;Team&quot; } }
+</code></pre>
+<ul>
+<li>Проверка: <code>claude plugin validate ./orders-toolkit</code>.</li>
+<li>Локальный запуск: <code>claude --plugin-dir ./orders-toolkit</code>.</li>
+<li>Skills и агенты получают префикс: <code>/orders-toolkit:verify</code>.</li>
+<li>Пути к скриптам — через <code>${CLAUDE_PLUGIN_ROOT}</code>.</li>
+<li>Распространение: отдать папку/zip, свой marketplace (репозиторий с <code>marketplace.json</code>) или каталог Anthropic.</li>
+</ul>
+<p>Важные ограничения:</p>
+<ul>
+<li>у субагентов из plugin'а <strong>игнорируются</strong> <code>hooks</code>, <code>mcpServers</code>, <code>permissionMode</code> во frontmatter — защиту <code>test-designer</code> хуком так не передать;</li>
+<li>хуки без префикса: если остались и в <code>settings.json</code>, и в plugin'е — сработают дважды;</li>
+<li>plugin — это код, который выполняется у коллег. Ревью и версионирование как у любого кода.</li>
+</ul>
+<h3 id="_3">Измерять, а не верить</h3>
+<p>Skill, который «вроде помогает», может не срабатывать вообще или срабатывать не к месту. <code>/skill-doctor</code> показывает, какие skills вызываются и сколько стоят по контексту; <code>claude plugin eval</code> прогоняет набор запросов с plugin'ом и без и сравнивает результат.</p>
+<h2 id="_4">Практика</h2>
+<h3 id="1">Задание 1. Ревизия наработок</h3>
+<p>Составьте в <code>notes/11.md</code> таблицу всего, что вы сделали в модулях 1–2 (правила, skills, агенты, хуки). Для каждого: правильный ли механизм выбран по вопросам выше? Что стоит перенести (например, правило из CLAUDE.md в хук)?</p>
+<h3 id="2-skill">Задание 2. Skill с параметрами и скриптом</h3>
+<p>Сделайте skill <code>/new-endpoint &lt;METHOD&gt; &lt;path&gt;</code>: шаблон добавления эндпоинта по правилам проекта — сначала пункт в <code>changes/</code>, тест, потом код, потом <code>/verify</code>. Вспомогательный скрипт, который проверяет, что новый роут упомянут в тесте, положите в папку skill'а и вызывайте через <code>${CLAUDE_SKILL_DIR}</code>. Поставьте <code>disable-model-invocation: true</code>.</p>
+<h3 id="3-plugin">Задание 3. Plugin</h3>
+<ol>
+<li>Упакуйте <code>verify</code>, <code>spec-check</code>, <code>new-endpoint</code>, <code>code-reviewer</code>, <code>incident-investigator</code> (урок 14 — можно добавить позже) и хуки-гарды в plugin <code>&lt;team&gt;-toolkit</code>.</li>
+<li><code>claude plugin validate</code>, затем запуск с <code>--plugin-dir</code> в <strong>чистой копии</strong> <code>orders-service</code> без <code>.claude/</code>.</li>
+<li>Проверьте, что <code>/…:verify</code> работает, хуки блокируют правку <code>.env</code>, а <code>test-designer</code> из plugin'а <em>не</em> защищён хуком. Как вы решите это для команды?</li>
+<li>Опишите в README plugin'а его контракт с репозиторием (например, наличие <code>./scripts/check.sh</code>).</li>
+</ol>
+<h2 id="_5">Готово, когда</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="11-team-tooling-and-plugins.html:1"> Таблица ревизии механизмов с решениями.</label></li>
+<li class="task"><label><input type="checkbox" data-key="11-team-tooling-and-plugins.html:2"> <code>/new-endpoint</code> работает со скриптом из папки skill'а.</label></li>
+<li class="task"><label><input type="checkbox" data-key="11-team-tooling-and-plugins.html:3"> Plugin проходит <code>validate</code> и работает в чистом репозитории.</label></li>
+</ul>
+<p>Сверка: <a href="https://github.com/volodymyr-vereshchak/claude-code-course/blob/main/reference/plugin/orders-toolkit/README.md" target="_blank" rel="noopener"><code>reference/plugin/orders-toolkit</code></a>.</p>
+<h2 id="_6">Частые ошибки</h2>
+<ul>
+<li><strong>Компоненты внутри <code>.claude-plugin/</code>.</strong> Там только <code>plugin.json</code>, иначе ничего не загрузится.</li>
+<li><strong>Skill без чёткого <code>description</code>.</strong> Не срабатывает или срабатывает на всё.</li>
+<li><strong>Процедура с побочными эффектами без <code>disable-model-invocation</code>.</strong> Агент сам решит «задеплоить».</li>
+</ul>
+<h2 id="_7">Ссылки</h2>
+<ul>
+<li><a href="https://code.claude.com/docs/en/features-overview" target="_blank" rel="noopener">Features overview: match features to your goal</a></li>
+<li><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Skills</a></li>
+<li><a href="https://code.claude.com/docs/en/plugins/create" target="_blank" rel="noopener">Create plugins</a></li>
+<li><a href="https://code.claude.com/docs/en/plugin-evals" target="_blank" rel="noopener">Plugin evals</a></li>
+</ul>
+</article>
+<nav class="pager"><a class="prev" href="10-merge-decision.html">← 10. Решение о слиянии: ревью PR на доказательствах и проверка утверждений агента</a><a class="next" href="12-parallel-worktrees.html">12. Параллелизм: worktrees для одновременной работы нескольких агентов →</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13. Агент без человека: headless-режим, GitHub Actions, агент как ревьюер PR — Claude Code для разработчиков</title>
+<link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem("ccc:sidebar")==="hidden")document.documentElement.classList.add("sb-hidden")}catch(e){}</script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<input type="checkbox" id="menu-toggle">
+<label for="menu-toggle" class="menu-btn" title="Оглавление">☰</label>
+<button class="sb-toggle" type="button" title="Скрыть / показать панель"></button>
+<aside class="sidebar">
+  <a class="book-title" href="index.html">Claude Code для разработчиков</a>
+  <div class="book-sub">Делегируй код агенту — отвечай за прод</div>
+  <div class="progress"><div class="bar"><span></span></div><small></small></div>
+  <nav class="toc"><ul>
+<li><a href="index.html">О курсе<span class="done" data-page="index.html"></span></a></li>
+<li><a href="practice.html">Учебный проект<span class="done" data-page="practice.html"></span></a></li>
+<li><a href="reference.html">Эталонные решения<span class="done" data-page="reference.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 1. Базовый workflow</div><ul>
+<li><a href="01-agent-loop-and-install.html"><span class="num">01</span>Агентный цикл и установка<span class="done" data-page="01-agent-loop-and-install.html"></span></a></li>
+<li><a href="02-daily-workflow.html"><span class="num">02</span>Ежедневный workflow: от исследования задачи до коммита<span class="done" data-page="02-daily-workflow.html"></span></a></li>
+<li><a href="03-claude-md-and-agents-md.html"><span class="num">03</span>CLAUDE.md и AGENTS.md: иерархия инструкций и правила для частей проекта<span class="done" data-page="03-claude-md-and-agents-md.html"></span></a></li>
+<li><a href="04-memory-between-sessions.html"><span class="num">04</span>Память между сессиями<span class="done" data-page="04-memory-between-sessions.html"></span></a></li>
+<li><a href="05-context-engineering.html"><span class="num">05</span>Context engineering: что попадает в сессию, сжатие, субагенты<span class="done" data-page="05-context-engineering.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 2. Контур самопроверки</div><ul>
+<li><a href="06-verification-loop.html"><span class="num">06</span>Контур проверки: от типизации до мониторинга в проде<span class="done" data-page="06-verification-loop.html"></span></a></li>
+<li><a href="07-agentic-tdd.html"><span class="num">07</span>Агентный TDD: спецификация, перечень кейсов, мутанты и гарды<span class="done" data-page="07-agentic-tdd.html"></span></a></li>
+<li><a href="08-security.html"><span class="num">08</span>Безопасность: границы доступа, секреты, хуки-гарды, ненадёжный входной контент<span class="done" data-page="08-security.html"></span></a></li>
+<li><a href="09-sdd-frameworks.html"><span class="num">09</span>SDD-фреймворки: свой процесс, OpenSpec или Superpowers<span class="done" data-page="09-sdd-frameworks.html"></span></a></li>
+<li><a href="10-merge-decision.html"><span class="num">10</span>Решение о слиянии: ревью PR на доказательствах и проверка утверждений агента<span class="done" data-page="10-merge-decision.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 3. Команда, CI и прод</div><ul>
+<li><a href="11-team-tooling-and-plugins.html"><span class="num">11</span>Свой тулинг и plugin: выбор механизма, сборка, распространение в команде<span class="done" data-page="11-team-tooling-and-plugins.html"></span></a></li>
+<li><a href="12-parallel-worktrees.html"><span class="num">12</span>Параллелизм: worktrees для одновременной работы нескольких агентов<span class="done" data-page="12-parallel-worktrees.html"></span></a></li>
+<li><a href="13-headless-and-ci.html" class="active"><span class="num">13</span>Агент без человека: headless-режим, GitHub Actions, агент как ревьюер PR<span class="done" data-page="13-headless-and-ci.html"></span></a></li>
+<li><a href="14-agent-in-prod.html"><span class="num">14</span>Агент в проде: алерт → трейс → лог → код, read-only доступ к observability<span class="done" data-page="14-agent-in-prod.html"></span></a></li>
+<li><a href="15-incident-review.html"><span class="num">15</span>Разбор инцидента и «зелёный CI ≠ работает»: проверка утверждений агента в проде<span class="done" data-page="15-incident-review.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 4. Legacy-код</div><ul>
+<li><a href="16-exploring-codebase.html"><span class="num">16</span>Исследование кодовой базы с агентом<span class="done" data-page="16-exploring-codebase.html"></span></a></li>
+<li><a href="17-characterization-tests.html"><span class="num">17</span>Characterization-тесты как страховочная сеть<span class="done" data-page="17-characterization-tests.html"></span></a></li>
+<li><a href="18-refactor-small-steps.html"><span class="num">18</span>Рефакторинг и миграция малыми шагами<span class="done" data-page="18-refactor-small-steps.html"></span></a></li>
+</ul></nav>
+</aside>
+<main>
+<article data-page="13-headless-and-ci.html">
+<h1 id="13-headless-github-actions-pr">13. Агент без человека: headless-режим, GitHub Actions, агент как ревьюер PR</h1>
+<p><strong>Цель:</strong> запускать агента в скриптах и CI так, чтобы результат был воспроизводимым, ограниченным и пригодным для машинной обработки.
+<strong>Время:</strong> ~3 ч</p>
+<h2 id="_1">Теория</h2>
+<h3 id="headless-claude-p">Headless: <code>claude -p</code></h3>
+<pre><code class="language-bash">claude -p &quot;Что делает модуль app/db.py?&quot;                          # ответ и выход
+cat build.log | claude -p &quot;кратко объясни причину падения сборки&quot; # данные через stdin
+claude -p &quot;Исправь lint&quot; --allowedTools &quot;Read,Edit,Bash(ruff *)&quot;  # автоодобрение инструментов
+</code></pre>
+<p>Когда рядом нет человека, всё, что потребовало бы подтверждения, <strong>отклоняется</strong> (если не разрешено заранее). Поэтому в headless-запуске вы явно задаёте:</p>
+<table>
+<thead>
+<tr>
+<th>Что</th>
+<th>Как</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Какие инструменты можно</td>
+<td><code>--allowedTools "Read,Grep,Bash(pytest *)"</code> или <code>--permission-mode</code> (<code>acceptEdits</code>, <code>dontAsk</code>, <code>auto</code>)</td>
+</tr>
+<tr>
+<td>Сколько шагов</td>
+<td><code>--max-turns 10</code></td>
+</tr>
+<tr>
+<td>Формат результата</td>
+<td><code>--output-format json</code> (поле <code>result</code>) или <code>stream-json</code></td>
+</tr>
+<tr>
+<td>Структура результата</td>
+<td><code>--json-schema '&lt;schema&gt;'</code> → поле <code>structured_output</code></td>
+</tr>
+<tr>
+<td>Воспроизводимость</td>
+<td><code>--bare</code>: не подхватывать хуки, plugins, MCP, CLAUDE.md с машины (нужен <code>ANTHROPIC_API_KEY</code>)</td>
+</tr>
+<tr>
+<td>Продолжение</td>
+<td><code>--continue</code> или <code>--resume &lt;session_id&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<p>Код выхода <code>0</code> — успех, иначе ошибка; скрипт может ветвиться по нему. Если результат не соответствует схеме (например, агент отказался), поля <code>structured_output</code> не будет — проверяйте его наличие.</p>
+<p><code>--bare</code> важен для CI: без него <code>claude -p</code> в чужом репозитории выполнит хуки из его <code>.claude/settings.json</code> и подключит MCP из <code>.mcp.json</code> — без вопроса о доверии.</p>
+<h3 id="github-actions">GitHub Actions</h3>
+<p><code>anthropics/claude-code-action@v1</code> — два режима:</p>
+<ul>
+<li><strong>Интерактивный</strong> (нет <code>prompt</code>): реагирует на <code>@claude</code> в комментариях issue/PR, отвечает там же, может пушить коммиты.</li>
+<li><strong>Автоматизация</strong> (есть <code>prompt</code>): запускается на любое событие — PR открыт, расписание, — результат в логе или комментарии.</li>
+</ul>
+<p>Быстрая настройка: <code>/install-github-app</code> в сессии Claude Code. Вручную: установить GitHub App, добавить секрет <code>ANTHROPIC_API_KEY</code> (или <code>CLAUDE_CODE_OAUTH_TOKEN</code> через <code>claude setup-token</code> для подписки), скопировать workflow.</p>
+<pre><code class="language-yaml">- uses: anthropics/claude-code-action@v1
+  with:
+    anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+    prompt: &quot;Ты ревьюер PR #${{ github.event.pull_request.number }}…&quot;
+    claude_args: |
+      --max-turns 25
+      --allowedTools &quot;mcp__github_inline_comment__create_inline_comment,Bash(./scripts/check.sh),Read,Grep,Glob&quot;
+</code></pre>
+<p>Правила для CI:</p>
+<ul>
+<li>минимальные <code>permissions:</code> у job'а; запись — только где нужна;</li>
+<li><code>--max-turns</code>, <code>timeout-minutes</code>, <code>concurrency</code> — чтобы не сжечь бюджет циклом;</li>
+<li><code>CLAUDE.md</code> и <code>.claude/agents/</code> из репозитория работают и в CI — ревьюер из урока 10 переиспользуется;</li>
+<li>коммиты, сделанные со стандартным <code>GITHUB_TOKEN</code>, не запускают другие workflow — учитывайте, если ждёте CI на правки агента.</li>
+</ul>
+<h3 id="-ci">Агент-ревьюер в CI: границы</h3>
+<p>Агент в CI — дополнительный ревьюер, а не замена человеку и не замена тестам. Он хорош в поиске нарушений ваших правил и подозрительных мест; плох как единственный гейт. Его комментарии — такие же утверждения, требующие доказательств (урок 10). Варианты готового ревью без своего workflow — сервис Code Review для GitHub.</p>
+<h2 id="_2">Практика</h2>
+<h3 id="1-ci">Задание 1. Скрипт разбора упавшего CI</h3>
+<p>Сделайте <code>scripts/headless_triage.sh &lt;log&gt;</code>: на вход — лог упавшего <code>check.sh</code>, на выход — JSON по схеме <code>{category, failing[], root_cause, evidence[], safe_to_retry}</code>. Требования: <code>--bare</code>, только чтение, <code>--max-turns</code>. Проверьте на трёх логах: упавший тест, ошибка mypy, «инфраструктурная» ошибка (например, <code>pip install</code> с несуществующим пакетом).</p>
+<h3 id="2-claude">Задание 2. <code>@claude</code> в репозитории</h3>
+<p>Подключите <code>claude.yml</code> (режим упоминаний). Создайте issue «Пункт L3 SPEC не реализован» и напишите в комментарии <code>@claude</code>. Проследите: прочитал ли агент <code>SPEC.md</code> и <code>CLAUDE.md</code>, запустил ли <code>check.sh</code>, какой PR открыл. Проведите ревью этого PR по уроку 10.</p>
+<h3 id="3-pr">Задание 3. Ревьюер PR</h3>
+<p>Подключите <code>claude-review.yml</code>, который использует вашего <code>code-reviewer</code>. Откройте PR с намеренной проблемой (ручной <code>acquire()</code> без <code>finally</code> в новом эндпоинте). Поймал ли? Сколько стоил запуск (видно в логе Actions)?</p>
+<h2 id="_3">Готово, когда</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="13-headless-and-ci.html:1"> <code>headless_triage.sh</code> возвращает валидный JSON на трёх типах логов.</label></li>
+<li class="task"><label><input type="checkbox" data-key="13-headless-and-ci.html:2"> <code>@claude</code> открыл PR по issue; ревью этого PR в <code>notes/13.md</code>.</label></li>
+<li class="task"><label><input type="checkbox" data-key="13-headless-and-ci.html:3"> Ревьюер в CI находит подброшенную утечку.</label></li>
+</ul>
+<p>Сверка: <a href="https://github.com/volodymyr-vereshchak/claude-code-course/blob/main/reference/scripts/headless_triage.sh" target="_blank" rel="noopener"><code>headless_triage.sh</code></a>, <a href="https://github.com/volodymyr-vereshchak/claude-code-course/blob/main/reference/.github/workflows/claude.yml" target="_blank" rel="noopener"><code>claude.yml</code></a>, <a href="https://github.com/volodymyr-vereshchak/claude-code-course/blob/main/reference/.github/workflows/claude-review.yml" target="_blank" rel="noopener"><code>claude-review.yml</code></a>.</p>
+<h2 id="_4">Частые ошибки</h2>
+<ul>
+<li><strong>Ключ API в репозитории.</strong> Только GitHub Secrets.</li>
+<li><strong>Широкие <code>--allowedTools</code> в CI</strong> (<code>Bash</code> целиком). Агент в CI видит недоверенный контент из PR и issue — урок 08.</li>
+<li><strong>Нет лимитов</strong> (<code>--max-turns</code>, timeout, concurrency).</li>
+</ul>
+<h2 id="_5">Ссылки</h2>
+<ul>
+<li><a href="https://code.claude.com/docs/en/headless" target="_blank" rel="noopener">Headless / Agent SDK CLI</a></li>
+<li><a href="https://code.claude.com/docs/en/github-actions" target="_blank" rel="noopener">GitHub Actions</a></li>
+<li><a href="https://github.com/anthropics/claude-code-action" target="_blank" rel="noopener">claude-code-action</a></li>
+<li><a href="https://code.claude.com/docs/en/code-review" target="_blank" rel="noopener">Code Review</a></li>
+</ul>
+</article>
+<nav class="pager"><a class="prev" href="12-parallel-worktrees.html">← 12. Параллелизм: worktrees для одновременной работы нескольких агентов</a><a class="next" href="14-agent-in-prod.html">14. Агент в проде: алерт → трейс → лог → код, read-only доступ к observability →</a></nav>
+</main>
+</body>
+</html>

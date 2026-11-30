@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17. Characterization-тесты как страховочная сеть — Claude Code для разработчиков</title>
+<link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem("ccc:sidebar")==="hidden")document.documentElement.classList.add("sb-hidden")}catch(e){}</script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<input type="checkbox" id="menu-toggle">
+<label for="menu-toggle" class="menu-btn" title="Оглавление">☰</label>
+<button class="sb-toggle" type="button" title="Скрыть / показать панель"></button>
+<aside class="sidebar">
+  <a class="book-title" href="index.html">Claude Code для разработчиков</a>
+  <div class="book-sub">Делегируй код агенту — отвечай за прод</div>
+  <div class="progress"><div class="bar"><span></span></div><small></small></div>
+  <nav class="toc"><ul>
+<li><a href="index.html">О курсе<span class="done" data-page="index.html"></span></a></li>
+<li><a href="practice.html">Учебный проект<span class="done" data-page="practice.html"></span></a></li>
+<li><a href="reference.html">Эталонные решения<span class="done" data-page="reference.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 1. Базовый workflow</div><ul>
+<li><a href="01-agent-loop-and-install.html"><span class="num">01</span>Агентный цикл и установка<span class="done" data-page="01-agent-loop-and-install.html"></span></a></li>
+<li><a href="02-daily-workflow.html"><span class="num">02</span>Ежедневный workflow: от исследования задачи до коммита<span class="done" data-page="02-daily-workflow.html"></span></a></li>
+<li><a href="03-claude-md-and-agents-md.html"><span class="num">03</span>CLAUDE.md и AGENTS.md: иерархия инструкций и правила для частей проекта<span class="done" data-page="03-claude-md-and-agents-md.html"></span></a></li>
+<li><a href="04-memory-between-sessions.html"><span class="num">04</span>Память между сессиями<span class="done" data-page="04-memory-between-sessions.html"></span></a></li>
+<li><a href="05-context-engineering.html"><span class="num">05</span>Context engineering: что попадает в сессию, сжатие, субагенты<span class="done" data-page="05-context-engineering.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 2. Контур самопроверки</div><ul>
+<li><a href="06-verification-loop.html"><span class="num">06</span>Контур проверки: от типизации до мониторинга в проде<span class="done" data-page="06-verification-loop.html"></span></a></li>
+<li><a href="07-agentic-tdd.html"><span class="num">07</span>Агентный TDD: спецификация, перечень кейсов, мутанты и гарды<span class="done" data-page="07-agentic-tdd.html"></span></a></li>
+<li><a href="08-security.html"><span class="num">08</span>Безопасность: границы доступа, секреты, хуки-гарды, ненадёжный входной контент<span class="done" data-page="08-security.html"></span></a></li>
+<li><a href="09-sdd-frameworks.html"><span class="num">09</span>SDD-фреймворки: свой процесс, OpenSpec или Superpowers<span class="done" data-page="09-sdd-frameworks.html"></span></a></li>
+<li><a href="10-merge-decision.html"><span class="num">10</span>Решение о слиянии: ревью PR на доказательствах и проверка утверждений агента<span class="done" data-page="10-merge-decision.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 3. Команда, CI и прод</div><ul>
+<li><a href="11-team-tooling-and-plugins.html"><span class="num">11</span>Свой тулинг и plugin: выбор механизма, сборка, распространение в команде<span class="done" data-page="11-team-tooling-and-plugins.html"></span></a></li>
+<li><a href="12-parallel-worktrees.html"><span class="num">12</span>Параллелизм: worktrees для одновременной работы нескольких агентов<span class="done" data-page="12-parallel-worktrees.html"></span></a></li>
+<li><a href="13-headless-and-ci.html"><span class="num">13</span>Агент без человека: headless-режим, GitHub Actions, агент как ревьюер PR<span class="done" data-page="13-headless-and-ci.html"></span></a></li>
+<li><a href="14-agent-in-prod.html"><span class="num">14</span>Агент в проде: алерт → трейс → лог → код, read-only доступ к observability<span class="done" data-page="14-agent-in-prod.html"></span></a></li>
+<li><a href="15-incident-review.html"><span class="num">15</span>Разбор инцидента и «зелёный CI ≠ работает»: проверка утверждений агента в проде<span class="done" data-page="15-incident-review.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 4. Legacy-код</div><ul>
+<li><a href="16-exploring-codebase.html"><span class="num">16</span>Исследование кодовой базы с агентом<span class="done" data-page="16-exploring-codebase.html"></span></a></li>
+<li><a href="17-characterization-tests.html" class="active"><span class="num">17</span>Characterization-тесты как страховочная сеть<span class="done" data-page="17-characterization-tests.html"></span></a></li>
+<li><a href="18-refactor-small-steps.html"><span class="num">18</span>Рефакторинг и миграция малыми шагами<span class="done" data-page="18-refactor-small-steps.html"></span></a></li>
+</ul></nav>
+</aside>
+<main>
+<article data-page="17-characterization-tests.html">
+<h1 id="17-characterization-">17. Characterization-тесты как страховочная сеть</h1>
+<p><strong>Цель:</strong> зафиксировать <strong>текущее</strong> поведение legacy-кода тестами, чтобы любое изменение поведения при рефакторинге было видно сразу.
+<strong>Время:</strong> ~2,5 ч</p>
+<h2 id="_1">Теория</h2>
+<h3 id="_2">Чем отличаются от обычных тестов</h3>
+<p>Обычный тест проверяет, что код делает <strong>то, что должен</strong>. Characterization-тест проверяет, что код делает <strong>то, что делает сейчас</strong> — включая странности и баги. Его задача не судить, а заметить изменение.</p>
+<pre><code class="language-python">def test_loyalty_discount_does_not_reduce_vat():
+    # QUIRK: скидка лояльности применяется к сумме без НДС,
+    # НДС считается от полной суммы. Вопрос к бухгалтерии: #12
+    s, tax, total, _ = billing.calc(order_600, flag=True)
+    assert (s, tax, total) == (575.0, 120.0, 695.0)
+</code></pre>
+<p>Assert содержит <strong>фактический</strong> результат, а комментарий <code>QUIRK</code> — объяснение и ссылку на вопрос.</p>
+<h3 id="_3">Приёмы</h3>
+<p><strong>Таблица случаев.</strong> Ветки из карты (урок 16) → <code>pytest.mark.parametrize</code>: каждая строка — один вход и наблюдаемый результат.</p>
+<p><strong>Golden master.</strong> Для функций, возвращающих большой текст (счёт целиком), — сохранить результат в файл и сравнивать с ним. Изменение файла в diff сразу видно на ревью.</p>
+<p><strong>Изоляция недетерминизма.</strong> Тест должен давать один результат при любом порядке запуска и в любой день:</p>
+<ul>
+<li>дата: <code>monkeypatch</code> модуля <code>datetime</code> или подмена через «шов»;</li>
+<li>глобальное состояние: фикстура, сбрасывающая <code>billing._cache</code> и <code>billing.cnt</code>;</li>
+<li>если изолировать нельзя без правки кода — минимальный «шов» (параметр с значением по умолчанию), и это <strong>единственная</strong> правка кода до появления тестов.</li>
+</ul>
+<p><strong>Проверка самой сети.</strong> Сеть надёжна, если ломается при изменении поведения. Мутанты (урок 07) на legacy-модуле показывают дыры в характеризации.</p>
+<h3 id="characterization-">Агент и characterization-тесты</h3>
+<p>Агент быстро генерирует таблицы случаев — это его сильная сторона. Риски:</p>
+<ul>
+<li>«исправит» ожидание на «правильное» по своему мнению — тогда тест фиксирует не текущее поведение, а выдумку. Правило: ожидаемое значение <strong>получено запуском кода</strong>, а не рассуждением;</li>
+<li>поправит сам модуль «чтобы было тестируемо» — запрещено до появления сети, кроме минимального шва.</li>
+</ul>
+<p>Удобно оформить это как skill с ручным вызовом (<code>/characterize legacy/billing.py</code>) и чёткими правилами.</p>
+<h2 id="_4">Практика</h2>
+<h3 id="1-skill-characterize">Задание 1. Skill <code>/characterize</code></h3>
+<p>Создайте <code>.claude/skills/characterize/SKILL.md</code> с <code>disable-model-invocation: true</code> и правилами выше: карта входов до тестов, ожидания — из запуска, QUIRK-комментарии, изоляция недетерминизма, запрет правки модуля.</p>
+<h3 id="2-legacybillingpy">Задание 2. Сеть для <code>legacy/billing.py</code></h3>
+<ol>
+<li><code>/characterize legacy/billing.py</code>. Проверьте показанную карту входов против своей из урока 16.</li>
+<li>Тесты в <code>tests/legacy/test_billing_characterization.py</code>: таблица по <code>calc()</code> (все ветки, оба режима округления, третий «молчаливый»), golden master для <code>make_invoice()</code>.</li>
+<li>Фикстура сброса глобального состояния. Проверьте: тесты проходят дважды подряд и по одному.</li>
+<li>Дата: тест на примечание «Счёт будет выставлен в январе» при 25 декабря и его отсутствие 20 декабря.</li>
+</ol>
+<blockquote>
+<p><code>legacy/</code> исключён из <code>ruff</code> в <code>pyproject.toml</code>. Тесты на него — нет: они живут в <code>tests/</code> и проходят все проверки.</p>
+</blockquote>
+<h3 id="3">Задание 3. Проверить сеть мутантами</h3>
+<p>Временно добавьте <code>legacy/</code> в <code>source_paths</code> mutmut. Сколько мутантов выжило в <code>billing.py</code>? Добейте значимые. Особенно: граница <code>qty &gt; 10</code> (должен убиваться мутант <code>&gt;=</code>) и <code>s &gt; 500</code>.</p>
+<h2 id="_5">Готово, когда</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="17-characterization-tests.html:1"> Все ветки карты покрыты; QUIRK'и помечены и связаны с вопросами.</label></li>
+<li class="task"><label><input type="checkbox" data-key="17-characterization-tests.html:2"> Тесты детерминированы: порядок, повторный запуск, дата.</label></li>
+<li class="task"><label><input type="checkbox" data-key="17-characterization-tests.html:3"> Граничные мутанты (<code>&gt;</code> → <code>&gt;=</code>) убиваются.</label></li>
+</ul>
+<p>Сверка: <a href="https://github.com/volodymyr-vereshchak/claude-code-course/blob/main/reference/.claude/skills/characterize/SKILL.md" target="_blank" rel="noopener"><code>characterize/SKILL.md</code></a>.</p>
+<h2 id="_6">Частые ошибки</h2>
+<ul>
+<li><strong>Ожидания «по смыслу», а не по факту.</strong> Сеть фиксирует выдумку.</li>
+<li><strong>Тесты зависят от <code>_cache</code>.</strong> Проходят по одному, падают вместе (или наоборот).</li>
+<li><strong>Нет golden master для текста.</strong> Изменение формата счёта пройдёт незамеченным.</li>
+</ul>
+<h2 id="_7">Ссылки</h2>
+<ul>
+<li><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Skills: disable-model-invocation, arguments</a></li>
+<li><a href="https://docs.pytest.org/en/stable/how-to/monkeypatch.html" target="_blank" rel="noopener">pytest: monkeypatch</a></li>
+</ul>
+</article>
+<nav class="pager"><a class="prev" href="16-exploring-codebase.html">← 16. Исследование кодовой базы с агентом</a><a class="next" href="18-refactor-small-steps.html">18. Рефакторинг и миграция малыми шагами →</a></nav>
+</main>
+</body>
+</html>

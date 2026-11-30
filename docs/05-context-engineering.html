@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05. Context engineering: что попадает в сессию, сжатие, субагенты — Claude Code для разработчиков</title>
+<link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem("ccc:sidebar")==="hidden")document.documentElement.classList.add("sb-hidden")}catch(e){}</script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<input type="checkbox" id="menu-toggle">
+<label for="menu-toggle" class="menu-btn" title="Оглавление">☰</label>
+<button class="sb-toggle" type="button" title="Скрыть / показать панель"></button>
+<aside class="sidebar">
+  <a class="book-title" href="index.html">Claude Code для разработчиков</a>
+  <div class="book-sub">Делегируй код агенту — отвечай за прод</div>
+  <div class="progress"><div class="bar"><span></span></div><small></small></div>
+  <nav class="toc"><ul>
+<li><a href="index.html">О курсе<span class="done" data-page="index.html"></span></a></li>
+<li><a href="practice.html">Учебный проект<span class="done" data-page="practice.html"></span></a></li>
+<li><a href="reference.html">Эталонные решения<span class="done" data-page="reference.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 1. Базовый workflow</div><ul>
+<li><a href="01-agent-loop-and-install.html"><span class="num">01</span>Агентный цикл и установка<span class="done" data-page="01-agent-loop-and-install.html"></span></a></li>
+<li><a href="02-daily-workflow.html"><span class="num">02</span>Ежедневный workflow: от исследования задачи до коммита<span class="done" data-page="02-daily-workflow.html"></span></a></li>
+<li><a href="03-claude-md-and-agents-md.html"><span class="num">03</span>CLAUDE.md и AGENTS.md: иерархия инструкций и правила для частей проекта<span class="done" data-page="03-claude-md-and-agents-md.html"></span></a></li>
+<li><a href="04-memory-between-sessions.html"><span class="num">04</span>Память между сессиями<span class="done" data-page="04-memory-between-sessions.html"></span></a></li>
+<li><a href="05-context-engineering.html" class="active"><span class="num">05</span>Context engineering: что попадает в сессию, сжатие, субагенты<span class="done" data-page="05-context-engineering.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 2. Контур самопроверки</div><ul>
+<li><a href="06-verification-loop.html"><span class="num">06</span>Контур проверки: от типизации до мониторинга в проде<span class="done" data-page="06-verification-loop.html"></span></a></li>
+<li><a href="07-agentic-tdd.html"><span class="num">07</span>Агентный TDD: спецификация, перечень кейсов, мутанты и гарды<span class="done" data-page="07-agentic-tdd.html"></span></a></li>
+<li><a href="08-security.html"><span class="num">08</span>Безопасность: границы доступа, секреты, хуки-гарды, ненадёжный входной контент<span class="done" data-page="08-security.html"></span></a></li>
+<li><a href="09-sdd-frameworks.html"><span class="num">09</span>SDD-фреймворки: свой процесс, OpenSpec или Superpowers<span class="done" data-page="09-sdd-frameworks.html"></span></a></li>
+<li><a href="10-merge-decision.html"><span class="num">10</span>Решение о слиянии: ревью PR на доказательствах и проверка утверждений агента<span class="done" data-page="10-merge-decision.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 3. Команда, CI и прод</div><ul>
+<li><a href="11-team-tooling-and-plugins.html"><span class="num">11</span>Свой тулинг и plugin: выбор механизма, сборка, распространение в команде<span class="done" data-page="11-team-tooling-and-plugins.html"></span></a></li>
+<li><a href="12-parallel-worktrees.html"><span class="num">12</span>Параллелизм: worktrees для одновременной работы нескольких агентов<span class="done" data-page="12-parallel-worktrees.html"></span></a></li>
+<li><a href="13-headless-and-ci.html"><span class="num">13</span>Агент без человека: headless-режим, GitHub Actions, агент как ревьюер PR<span class="done" data-page="13-headless-and-ci.html"></span></a></li>
+<li><a href="14-agent-in-prod.html"><span class="num">14</span>Агент в проде: алерт → трейс → лог → код, read-only доступ к observability<span class="done" data-page="14-agent-in-prod.html"></span></a></li>
+<li><a href="15-incident-review.html"><span class="num">15</span>Разбор инцидента и «зелёный CI ≠ работает»: проверка утверждений агента в проде<span class="done" data-page="15-incident-review.html"></span></a></li>
+</ul>
+<div class="mod">Модуль 4. Legacy-код</div><ul>
+<li><a href="16-exploring-codebase.html"><span class="num">16</span>Исследование кодовой базы с агентом<span class="done" data-page="16-exploring-codebase.html"></span></a></li>
+<li><a href="17-characterization-tests.html"><span class="num">17</span>Characterization-тесты как страховочная сеть<span class="done" data-page="17-characterization-tests.html"></span></a></li>
+<li><a href="18-refactor-small-steps.html"><span class="num">18</span>Рефакторинг и миграция малыми шагами<span class="done" data-page="18-refactor-small-steps.html"></span></a></li>
+</ul></nav>
+</aside>
+<main>
+<article data-page="05-context-engineering.html">
+<h1 id="05-context-engineering">05. Context engineering: что попадает в сессию, сжатие, субагенты</h1>
+<p><strong>Цель:</strong> управлять контекстом сознательно: знать, что его занимает, держать его чистым и выносить «шумную» работу из основной сессии.
+<strong>Время:</strong> ~2 ч</p>
+<h2 id="_1">Теория</h2>
+<h3 id="_2">Контекст — главный ресурс</h3>
+<p>Всё, что агент «знает» в данный момент, лежит в окне контекста. Когда окно заполнено мусором — длинными логами, тремя отвергнутыми подходами, содержимым десятка ненужных файлов, — качество решений падает задолго до формального предела.</p>
+<p>Что занимает контекст ещё до вашего первого сообщения:</p>
+<ul>
+<li>системные инструкции и описания инструментов;</li>
+<li>все загруженные <code>CLAUDE.md</code> и правила;</li>
+<li><strong>описания</strong> skills и субагентов (их тело грузится только при вызове);</li>
+<li>описания инструментов подключённых MCP-серверов (крупные серверы — заметная доля).</li>
+</ul>
+<p>Посмотреть распределение: <code>/context</code>.</p>
+<h3 id="_3">Четыре приёма</h3>
+<p><strong>1. <code>/clear</code> между задачами.</strong> Самый дешёвый и недооценённый. Новая независимая задача — новый контекст.</p>
+<p><strong>2. <code>/compact</code> с фокусом.</strong> Сжимает разговор в резюме. Можно подсказать, что сохранить: <code>/compact сохрани решения по округлению и список открытых пунктов SPEC</code>.</p>
+<p><strong>3. Субагенты для «шумной» работы.</strong> Субагент работает в <strong>своём</strong> окне контекста и возвращает в основную сессию только итог. Идеально для:</p>
+<ul>
+<li>поиска по кодовой базе («где ещё используется <code>acquire()</code>?»);</li>
+<li>прогона тестов с длинным выводом («запусти тесты, верни только упавшие и сообщения»);</li>
+<li>параллельного исследования независимых модулей.</li>
+</ul>
+<p>Встроенные субагенты: <strong>Explore</strong> (быстрый, только чтение — для поиска и анализа кода), <strong>Plan</strong> (исследование в режиме планирования), <strong>general-purpose</strong> (может и читать, и менять). Свои субагенты — файлы в <code>.claude/agents/</code> (урок 07 и 10).</p>
+<pre><code>Используй субагента Explore: найди все места, где соединение берётся из пула
+не через контекстный менеджер. Верни список файл:строка, без пересказа кода.
+</code></pre>
+<p><strong>4. Skills вместо простыней в CLAUDE.md.</strong> Длинная процедура в CLAUDE.md занимает контекст в каждой сессии. Та же процедура в skill стоит одну строку описания, пока не понадобится (урок 11).</p>
+<h3 id="_4">Цена субагентов</h3>
+<p>Субагент начинает «с нуля»: не видит вашего разговора, только задание, которое ему сформулировал основной агент (и <code>CLAUDE.md</code>, кроме Explore/Plan). Отсюда правила:</p>
+<ul>
+<li>задание субагенту должно быть самодостаточным;</li>
+<li>он тратит собственные токены — пять параллельных субагентов дороже одного;</li>
+<li>результат возвращается в основной контекст: просите <strong>краткий</strong> формат ответа.</li>
+</ul>
+<h2 id="_5">Практика</h2>
+<h3 id="1">Задание 1. Аудит контекста</h3>
+<p>Откройте свежую сессию в <code>orders-service</code>, выполните <code>/context</code>. Запишите в <code>notes/05.md</code>, сколько занимает системная часть, ваш CLAUDE.md, описания инструментов. Подключите любой MCP-сервер (например, GitHub) и сравните.</p>
+<h3 id="2">Задание 2. Шумная задача с субагентом и без</h3>
+<ol>
+<li><strong>Без субагента:</strong> попросите «запусти <code>pytest -v</code> и проанализируй вывод, затем прочитай все файлы в <code>app/</code> и найди места, где ресурсы могут не освобождаться». После ответа — <code>/context</code>.</li>
+<li><code>/clear</code>. <strong>С субагентом:</strong> та же задача, но «используй субагента Explore для поиска; верни только список находок файл:строка с одной фразой объяснения».</li>
+<li>Сравните заполненность контекста и <strong>качество</strong> ответа. Нашли ли оба варианта утечку соединения в <code>create_order</code>?</li>
+</ol>
+<h3 id="3">Задание 3. Сжатие с фокусом</h3>
+<p>Проведите длинную сессию (например, разбор двух пунктов SPEC). Выполните <code>/compact</code> с инструкцией, что сохранить. Проверьте вопросами, что важное пережило сжатие, а что нет.</p>
+<h2 id="_6">Готово, когда</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="05-context-engineering.html:1"> В <code>notes/05.md</code>: распределение контекста, сравнение «с субагентом / без» с цифрами <code>/context</code>.</label></li>
+<li class="task"><label><input type="checkbox" data-key="05-context-engineering.html:2"> Вы сформулировали для себя правило, когда делегировать субагенту.</label></li>
+</ul>
+<h2 id="1_1">Итоговое задание модуля 1</h2>
+<p>Настройте рабочее место так, чтобы новый человек в команде мог за 10 минут начать работать с агентом в <code>orders-service</code>:</p>
+<ol>
+<li><code>CLAUDE.md</code> + <code>AGENTS.md</code> + <code>.claude/rules/</code> (урок 03), проверенные экспериментом.</li>
+<li><code>notes/</code> с шаблоном файла передачи (урок 04).</li>
+<li>Короткий <code>docs/working-with-claude.md</code> (до одной страницы): режимы разрешений, когда <code>/clear</code>, когда субагент, как продолжить чужую задачу.</li>
+<li>Закройте одним коммитом на ветке <code>module-1</code>. Можно в собственном рабочем репозитории вместо учебного — тогда опишите, что адаптировали.</li>
+</ol>
+<h2 id="_7">Ссылки</h2>
+<ul>
+<li><a href="https://code.claude.com/docs/en/context-window" target="_blank" rel="noopener">Context window</a></li>
+<li><a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Subagents</a></li>
+<li><a href="https://code.claude.com/docs/en/features-overview" target="_blank" rel="noopener">Features overview: context cost by feature</a></li>
+</ul>
+</article>
+<nav class="pager"><a class="prev" href="04-memory-between-sessions.html">← 04. Память между сессиями</a><a class="next" href="06-verification-loop.html">06. Контур проверки: от типизации до мониторинга в проде →</a></nav>
+</main>
+</body>
+</html>
