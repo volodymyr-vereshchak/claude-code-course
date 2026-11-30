@@ -1,0 +1,8 @@
+{
+  "name": "orders-toolkit",
+  "description": "Контур проверки для Python-сервисов: verify, spec-check, characterize, ревьюер, тест-дизайнер, разбор инцидентов, защитные хуки",
+  "version": "1.0.0",
+  "author": {
+    "name": "Your Team"
+  }
+}

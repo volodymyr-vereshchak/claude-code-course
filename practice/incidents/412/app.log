@@ -1,0 +1,18 @@
+{"ts": "2026-11-20T13:41:12", "level": "INFO", "msg": "request", "trace_id": "a10f2b7c9d004e01", "method": "GET", "path": "/health", "status": 200, "duration_ms": 1.2}
+{"ts": "2026-11-20T13:52:40", "level": "INFO", "msg": "request", "trace_id": "b2c4e6081a3c5e70", "method": "POST", "path": "/orders", "status": 201, "duration_ms": 6.1}
+{"ts": "2026-11-20T13:55:03", "level": "INFO", "msg": "request", "trace_id": "c3d5f7192b4d6f81", "method": "POST", "path": "/orders", "status": 422, "duration_ms": 1.9}
+{"ts": "2026-11-20T13:58:47", "level": "INFO", "msg": "request", "trace_id": "d4e6082a3c5e7092", "method": "POST", "path": "/orders", "status": 201, "duration_ms": 5.4}
+{"ts": "2026-11-20T14:01:15", "level": "INFO", "msg": "request", "trace_id": "e5f7193b4d6f81a3", "method": "POST", "path": "/orders", "status": 422, "duration_ms": 1.7}
+{"ts": "2026-11-20T14:02:58", "level": "INFO", "msg": "request", "trace_id": "f6082a4c5e7092b4", "method": "GET", "path": "/health", "status": 200, "duration_ms": 1.1}
+{"ts": "2026-11-20T14:03:30", "level": "INFO", "msg": "request", "trace_id": "0719354d6f81a3c5", "method": "POST", "path": "/orders", "status": 422, "duration_ms": 2.2}
+{"ts": "2026-11-20T14:04:02", "level": "INFO", "msg": "request", "trace_id": "182a465e7092b4d6", "method": "GET", "path": "/orders/118", "status": 200, "duration_ms": 1.6}
+{"ts": "2026-11-20T14:04:44", "level": "INFO", "msg": "request", "trace_id": "293b576f81a3c5e7", "method": "POST", "path": "/orders", "status": 422, "duration_ms": 1.8}
+{"ts": "2026-11-20T14:05:21", "level": "INFO", "msg": "request", "trace_id": "3a4c687092b4d6f8","method": "POST", "path": "/orders", "status": 422, "duration_ms": 2.0}
+{"ts": "2026-11-20T14:05:59", "level": "INFO", "msg": "request", "trace_id": "4b5d7981a3c5e709", "method": "GET", "path": "/health", "status": 200, "duration_ms": 1.0, "note": "pool_free=0"}
+{"ts": "2026-11-20T14:06:03", "level": "ERROR", "msg": "pool exhausted", "trace_id": "5c6e8a92b4d6f81a", "pool_free": 0}
+{"ts": "2026-11-20T14:06:03", "level": "INFO", "msg": "request", "trace_id": "5c6e8a92b4d6f81a", "method": "POST", "path": "/orders", "status": 503, "duration_ms": 2003.1}
+{"ts": "2026-11-20T14:06:31", "level": "INFO", "msg": "request", "trace_id": "6d7f9ba3c5e7092b", "method": "GET", "path": "/orders/119", "status": 500, "duration_ms": 2001.7}
+{"ts": "2026-11-20T14:06:48", "level": "ERROR", "msg": "pool exhausted", "trace_id": "7f3a91c2e0b84d11", "pool_free": 0}
+{"ts": "2026-11-20T14:06:48", "level": "INFO", "msg": "request", "trace_id": "7f3a91c2e0b84d11", "method": "POST", "path": "/orders", "status": 503, "duration_ms": 2017.4}
+{"ts": "2026-11-20T14:07:00", "level": "ERROR", "msg": "pool exhausted", "trace_id": "8e0bac4d6f81a3c5", "pool_free": 0}
+{"ts": "2026-11-20T14:07:00", "level": "INFO", "msg": "request", "trace_id": "8e0bac4d6f81a3c5", "method": "POST", "path": "/orders", "status": 503, "duration_ms": 2002.8}

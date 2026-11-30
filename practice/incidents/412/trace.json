@@ -1,0 +1,12 @@
+{
+  "trace_id": "7f3a91c2e0b84d11",
+  "root": "POST /orders",
+  "duration_ms": 2017.4,
+  "status": 503,
+  "spans": [
+    {"name": "http.request POST /orders", "start_ms": 0.0, "duration_ms": 2017.4},
+    {"name": "pydantic.validate OrderIn", "start_ms": 0.6, "duration_ms": 0.4},
+    {"name": "db.pool.acquire", "start_ms": 1.1, "duration_ms": 2000.9, "attrs": {"pool.size": 5, "pool.free": 0, "error": "PoolTimeoutError"}},
+    {"name": "log.error pool exhausted", "start_ms": 2002.1, "duration_ms": 0.2}
+  ]
+}

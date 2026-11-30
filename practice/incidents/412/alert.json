@@ -1,0 +1,16 @@
+{
+  "id": "INC-412",
+  "fired_at": "2026-11-20T14:07:00Z",
+  "service": "orders-service",
+  "rule": "checkout p95 latency > 2s for 5m",
+  "value": "p95 = 2.04s, error rate 31% (HTTP 503)",
+  "deploy_before_alert": {
+    "version": "0.3.0",
+    "deployed_at": "2026-11-20T13:41:00Z",
+    "changelog": [
+      "promo: новые промокоды в справочнике",
+      "front: поле промокода больше не переводит ввод в верхний регистр"
+    ]
+  },
+  "runbook": "incidents/412/README.md"
+}
